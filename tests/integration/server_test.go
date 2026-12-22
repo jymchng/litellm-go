@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"litellm-go/internal/config"
-	"litellm-go/internal/ratelimit"
-	"litellm-go/internal/router"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/ratelimit"
+	"github.com/jymchng/litellm-go/internal/router"
 )
 
 // ---- Core pipeline over HTTP (port of tests/local_testing/test_chat_completion.py

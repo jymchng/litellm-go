@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"litellm-go/internal/config"
-	"litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/pkg/errors"
 )
 
 // Engine applies configured guardrails.

@@ -9,7 +9,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/valyala/fasthttp"
 
-	"litellm-go/internal/core"
+	"github.com/jymchng/litellm-go/internal/core"
 )
 
 // litellmErr matches pkg/errors.LiteLLMError without importing it here.

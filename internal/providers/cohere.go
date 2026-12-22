@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"strings"
 
-	"litellm-go/pkg/errors"
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // cohereProvider adapts Cohere's v2 chat, embeddings and rerank APIs.

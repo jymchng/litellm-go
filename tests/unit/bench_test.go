@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"litellm-go/internal/auth"
-	"litellm-go/internal/cache"
-	"litellm-go/internal/config"
-	"litellm-go/internal/database"
-	"litellm-go/internal/ratelimit"
-	"litellm-go/internal/router"
-	"litellm-go/pkg/cost"
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/internal/auth"
+	"github.com/jymchng/litellm-go/internal/cache"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/database"
+	"github.com/jymchng/litellm-go/internal/ratelimit"
+	"github.com/jymchng/litellm-go/internal/router"
+	"github.com/jymchng/litellm-go/pkg/cost"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // BenchmarkRouterSelect measures deployment selection under the default

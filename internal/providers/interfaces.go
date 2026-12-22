@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // Operation identifies a model API operation.

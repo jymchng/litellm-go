@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // Cache is the minimal interface the core pipeline needs.

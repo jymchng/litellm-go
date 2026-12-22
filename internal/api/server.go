@@ -11,14 +11,14 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 
-	litellmerr "litellm-go/pkg/errors"
+	litellmerr "github.com/jymchng/litellm-go/pkg/errors"
 
-	"litellm-go/internal/auth"
-	"litellm-go/internal/config"
-	"litellm-go/internal/core"
-	"litellm-go/internal/database"
-	"litellm-go/internal/observability"
-	"litellm-go/internal/router"
+	"github.com/jymchng/litellm-go/internal/auth"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/core"
+	"github.com/jymchng/litellm-go/internal/database"
+	"github.com/jymchng/litellm-go/internal/observability"
+	"github.com/jymchng/litellm-go/internal/router"
 )
 
 // Server is the HTTP transport layer.

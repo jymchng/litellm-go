@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"litellm-go/internal/auth"
-	"litellm-go/internal/budget"
-	"litellm-go/internal/database"
-	"litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/internal/auth"
+	"github.com/jymchng/litellm-go/internal/budget"
+	"github.com/jymchng/litellm-go/internal/database"
+	"github.com/jymchng/litellm-go/pkg/errors"
 )
 
 // Auth tests ported from tests/proxy_server auth behavior: master key admin,

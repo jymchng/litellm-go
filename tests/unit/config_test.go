@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/config"
 )
 
 func loadConfig(path string) (*config.Config, error) {

@@ -10,10 +10,10 @@ import (
 	"sync"
 	"time"
 
-	"litellm-go/internal/database"
-	"litellm-go/pkg/errors"
-	"litellm-go/pkg/types"
-	"litellm-go/pkg/utils"
+	"github.com/jymchng/litellm-go/internal/database"
+	"github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/pkg/utils"
 )
 
 // Authenticator resolves bearer tokens to an AuthContext.

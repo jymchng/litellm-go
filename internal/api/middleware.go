@@ -9,10 +9,10 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
 
-	litellmerr "litellm-go/pkg/errors"
+	litellmerr "github.com/jymchng/litellm-go/pkg/errors"
 
-	"litellm-go/internal/auth"
-	"litellm-go/internal/core"
+	"github.com/jymchng/litellm-go/internal/auth"
+	"github.com/jymchng/litellm-go/internal/core"
 )
 
 // authHolder stores the resolved AuthContext in Fiber locals.

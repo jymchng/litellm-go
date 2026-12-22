@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // SemanticCache stores entries keyed by an embedding vector and answers

@@ -1,4 +1,4 @@
-module litellm-go
+module github.com/jymchng/litellm-go
 
 go 1.26.0
 

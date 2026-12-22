@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"litellm-go/internal/cache"
-	"litellm-go/internal/config"
-	"litellm-go/internal/ratelimit"
-	"litellm-go/internal/router"
-	"litellm-go/pkg/errors"
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/internal/cache"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/ratelimit"
+	"github.com/jymchng/litellm-go/internal/router"
+	"github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 //nolint:dupl

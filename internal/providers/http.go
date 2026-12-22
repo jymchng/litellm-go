@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	litellmerr "litellm-go/pkg/errors"
+	litellmerr "github.com/jymchng/litellm-go/pkg/errors"
 )
 
 // HTTPClient is shared across all providers for connection reuse.

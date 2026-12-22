@@ -3,9 +3,9 @@ package unit
 import (
 	"testing"
 
-	"litellm-go/pkg/cost"
-	"litellm-go/pkg/errors"
-	"litellm-go/pkg/utils"
+	"github.com/jymchng/litellm-go/pkg/cost"
+	"github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/utils"
 )
 
 // Cost calculation tests, ported from upstream completion_cost semantics

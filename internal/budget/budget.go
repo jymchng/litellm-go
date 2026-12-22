@@ -7,9 +7,9 @@ import (
 	"log/slog"
 	"time"
 
-	"litellm-go/internal/database"
-	"litellm-go/pkg/errors"
-	"litellm-go/pkg/utils"
+	"github.com/jymchng/litellm-go/internal/database"
+	"github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/utils"
 )
 
 // Check enforces max_budget limits before a call. Any exceeded limit returns

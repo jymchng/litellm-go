@@ -7,11 +7,11 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 
-	litellmerr "litellm-go/pkg/errors"
+	litellmerr "github.com/jymchng/litellm-go/pkg/errors"
 
-	"litellm-go/internal/config"
-	"litellm-go/internal/providers"
-	"litellm-go/internal/router"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/providers"
+	"github.com/jymchng/litellm-go/internal/router"
 )
 
 func (s *Server) handleRoot(c *fiber.Ctx) error {

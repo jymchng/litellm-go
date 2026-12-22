@@ -9,7 +9,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"litellm-go/pkg/utils"
+	"github.com/jymchng/litellm-go/pkg/utils"
 )
 
 // ModelListEntry is one entry of model_list: a public model name with one or

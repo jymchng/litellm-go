@@ -52,6 +52,16 @@ An independent project, not affiliated with or endorsed by BerriAI.
 
 > **Honesty statement.** Upstream LiteLLM is a very large project (audit snapshot: **989 unique proxy routes, 164 provider integration directories, 4,949 test files / 63,283 test functions**). This repository implements the **core proxy contract** (OpenAI-compatible model APIs, streaming, routing, virtual keys, teams, users, organizations, budgets, spend tracking, caching, rate limiting, guardrails, health/metrics) and documents everything else with explicit per-feature statuses in [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md). No feature is claimed as complete without a corresponding passing test.
 
+## Install
+
+Requires Go 1.26+. This installs a binary named `server` into `$(go env GOPATH)/bin`:
+
+```bash
+go install github.com/jymchng/litellm-go/cmd/server@latest
+```
+
+Run it with your own config file: `server --config config.yaml` (see [Configuration](#configuration)).
+
 ## Quickstart
 
 ```bash

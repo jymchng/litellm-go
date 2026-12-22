@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"litellm-go/internal/config"
-	"litellm-go/internal/guardrails"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/guardrails"
 )
 
 // newTestEnv returns the standard test environment (test-side helper).

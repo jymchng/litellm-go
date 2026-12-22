@@ -8,9 +8,9 @@ import (
 	"log/slog"
 	"time"
 
-	"litellm-go/internal/database"
-	"litellm-go/pkg/cost"
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/internal/database"
+	"github.com/jymchng/litellm-go/pkg/cost"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // Recorder records usage + spend for completed calls.

@@ -6,12 +6,12 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 
-	litellmerr "litellm-go/pkg/errors"
-	"litellm-go/pkg/utils"
+	litellmerr "github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/utils"
 
-	"litellm-go/internal/auth"
-	"litellm-go/internal/budget"
-	"litellm-go/internal/database"
+	"github.com/jymchng/litellm-go/internal/auth"
+	"github.com/jymchng/litellm-go/internal/budget"
+	"github.com/jymchng/litellm-go/internal/database"
 )
 
 // ---------- Teams ----------

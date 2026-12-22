@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"litellm-go/pkg/errors"
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 const anthropicVersion = "2023-06-01"

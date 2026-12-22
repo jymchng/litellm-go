@@ -5,9 +5,9 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 
-	"litellm-go/internal/auth"
-	"litellm-go/internal/database"
-	litellmerr "litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/internal/auth"
+	"github.com/jymchng/litellm-go/internal/database"
+	litellmerr "github.com/jymchng/litellm-go/pkg/errors"
 )
 
 func parseTimeQuery(v string) (*time.Time, error) {

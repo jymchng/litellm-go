@@ -12,12 +12,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"litellm-go/internal/config"
-	"litellm-go/internal/providers"
-	"litellm-go/internal/ratelimit"
-	"litellm-go/pkg/cost"
-	"litellm-go/pkg/errors"
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/providers"
+	"github.com/jymchng/litellm-go/internal/ratelimit"
+	"github.com/jymchng/litellm-go/pkg/cost"
+	"github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // Deployment is one configured endpoint for a model group.

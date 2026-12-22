@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // TestParseModelString covers LiteLLM's model-string parsing semantics.

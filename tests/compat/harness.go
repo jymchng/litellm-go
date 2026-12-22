@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"litellm-go/tests/integration"
+	"github.com/jymchng/litellm-go/tests/integration"
 )
 
 // Fixture is one ported upstream test scenario.

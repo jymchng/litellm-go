@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"litellm-go/internal/config"
-	"litellm-go/internal/observability"
-	"litellm-go/pkg/types"
+	"github.com/jymchng/litellm-go/internal/config"
+	"github.com/jymchng/litellm-go/internal/observability"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // CallEvent is the payload delivered to callbacks (mirrors LiteLLM's

@@ -7,8 +7,8 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 
-	litellmerr "litellm-go/pkg/errors"
-	"litellm-go/pkg/types"
+	litellmerr "github.com/jymchng/litellm-go/pkg/errors"
+	"github.com/jymchng/litellm-go/pkg/types"
 )
 
 // extractRequestMetadata pulls metadata/user/tags from a parsed request and
