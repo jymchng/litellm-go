@@ -207,6 +207,11 @@ configs/ docs/ reports/ scripts/ deployments/
 - Authorization headers are redacted in logs.
 - No secrets or provider credentials are hardcoded; everything comes from config/env.
 
+## Contributing
+
+Rules for people and coding agents are in [AGENTS.md](AGENTS.md). Changes are listed in
+[CHANGELOG.md](CHANGELOG.md).
+
 ## Attribution & license
 
 Behavior and configuration schema follow [BerriAI/litellm](https://github.com/BerriAI/litellm) (MIT licensed). This repository is an independent Go implementation — upstream source code and tests were **not copied**; the upstream test suite was used as a behavioral specification (see `docs/TESTING_STRATEGY.md`). MIT license applies to this code (see `LICENSE`).
