@@ -105,6 +105,7 @@ func (d *Deployment) RecordFailure(err error, allowedFails int, cooldownTime tim
 type Router struct {
 	mu                     sync.RWMutex
 	groups                 map[string][]*Deployment
+	groupOrder             []string // group names in config order
 	aliases                map[string]string
 	strategy               string
 	allowedFails           int
@@ -151,6 +152,9 @@ func New(cfg *config.Config, limiter ratelimit.Limiter) (*Router, error) {
 		d, err := buildDeployment(&entry, cfg)
 		if err != nil {
 			return nil, err
+		}
+		if _, seen := r.groups[entry.ModelName]; !seen {
+			r.groupOrder = append(r.groupOrder, entry.ModelName)
 		}
 		r.groups[entry.ModelName] = append(r.groups[entry.ModelName], d)
 	}
@@ -295,11 +299,7 @@ func (r *Router) NumRetries() int { return r.numRetries }
 func (r *Router) ModelGroups() []string {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
-	out := make([]string, 0, len(r.groups))
-	for g := range r.groups {
-		out = append(out, g)
-	}
-	return out
+	return append([]string(nil), r.groupOrder...)
 }
 
 // DeploymentsFor returns a copy of the deployments for a model group.

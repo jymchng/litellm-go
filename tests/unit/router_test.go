@@ -256,3 +256,23 @@ func (f *fakeRedis) Expire(_ context.Context, key string, _ time.Duration) error
 func (f *fakeRedis) Get(_ context.Context, key string) (string, error) {
 	return "", nil
 }
+
+// Model groups are listed in config order, once each, on every call.
+func TestRouterModelGroupsKeepConfigOrder(t *testing.T) {
+	cfg := testConfig(t, []config.ModelListEntry{
+		deployment(t, "zeta", "openai/a"),
+		deployment(t, "alpha", "openai/b"),
+		deployment(t, "zeta", "openai/c"),
+		deployment(t, "mid", "openai/d"),
+		deployment(t, "beta", "openai/e"),
+	}, "round-robin")
+	r, err := router.New(cfg, ratelimit.NewMemoryLimiter())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 20; i++ {
+		if got := strings.Join(r.ModelGroups(), ","); got != "zeta,alpha,mid,beta" {
+			t.Fatalf("ModelGroups() = %s, want zeta,alpha,mid,beta", got)
+		}
+	}
+}
