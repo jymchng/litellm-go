@@ -1,0 +1,30 @@
+name: Docker
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LITELLM_MASTER_KEY: sk-ci-only
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and start with Postgres and Redis
+        run: docker compose up -d --build --wait --wait-timeout 120
+      - name: List models through the proxy
+        run: |
+          curl -fsS -H "Authorization: Bearer $LITELLM_MASTER_KEY" localhost:4000/v1/models | tee models.json
+          grep -q gpt-4o models.json
+      - name: Run the image on its own
+        run: |
+          docker compose down
+          docker build -t litellm-go .
+          docker run -d --name solo -p 4000:4000 -e LITELLM_MASTER_KEY litellm-go
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors localhost:4000/health/liveliness
+      - name: Logs
+        if: failure()
+        run: docker compose logs; docker logs solo

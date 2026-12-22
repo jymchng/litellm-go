@@ -35,6 +35,9 @@ services:
     environment:
       CONFIG_FILE_PATH: /etc/litellm/config.prod.yaml
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-master-please-change}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       DATABASE_URL: postgres://litellm:litellm@postgres:5432/litellm
       REDIS_URL: redis://redis:6379/0
       PORT: "4000"

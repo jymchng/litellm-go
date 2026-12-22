@@ -13,6 +13,7 @@
 Built on Fiber v2, targeting drop-in compatibility with the [LiteLLM proxy](https://github.com/BerriAI/litellm) for the implemented contract.<br>
 An independent project, not affiliated with or endorsed by BerriAI.
 
+[![Docker](https://github.com/jymchng/litellm-go/actions/workflows/docker.yml/badge.svg)](https://github.com/jymchng/litellm-go/actions/workflows/docker.yml)
 [![License](https://img.shields.io/github/license/jymchng/litellm-go?style=flat-square&color=007FA3)](LICENSE)
 [![Go version](https://img.shields.io/github/go-mod/go-version/jymchng/litellm-go?style=flat-square&logo=go&logoColor=white)](go.mod)
 [![Top language](https://img.shields.io/github/languages/top/jymchng/litellm-go?style=flat-square&color=007FA3)](https://github.com/jymchng/litellm-go)

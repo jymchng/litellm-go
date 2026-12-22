@@ -1,13 +1,14 @@
 # syntax=docker/dockerfile:1
 # Multi-stage build for litellm-go
-FROM golang:1.24-alpine AS build
+FROM golang:1.26-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w -X main.version=$(git describe --tags 2>/dev/null || echo docker)" -o /out/server ./cmd/server
+ARG VERSION=docker
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w -X main.version=${VERSION}" -o /out/server ./cmd/server
 
-FROM alpine:3.20
+FROM alpine:3.23
 RUN adduser -D -u 10001 litellm && apk add --no-cache ca-certificates curl
 COPY --from=build /out/server /usr/local/bin/server
 COPY configs/ /etc/litellm/
