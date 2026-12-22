@@ -1,11 +1,11 @@
 GO ?= go
-SERVER_BIN ?= bin/server
+SERVER_BIN ?= bin/litellm-go
 CONFIG ?= configs/config.example.yaml
 
 .PHONY: build run test test-unit test-integration test-compatibility test-upstream test-race lint fmt vet migrate docker-build docker-up docker-down bench reports clean
 
 build:
-	$(GO) build -o $(SERVER_BIN) ./cmd/server
+	$(GO) build -o $(SERVER_BIN) ./cmd/litellm-go
 
 run: build
 	LITELLM_MASTER_KEY=$${LITELLM_MASTER_KEY:-sk-master-123} PORT=4000 ./$(SERVER_BIN) --config $(CONFIG)

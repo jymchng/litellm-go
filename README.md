@@ -54,20 +54,20 @@ An independent project, not affiliated with or endorsed by BerriAI.
 
 ## Install
 
-Requires Go 1.26+. This installs a binary named `server` into `$(go env GOPATH)/bin`:
+Requires Go 1.26+. This installs `litellm-go` into `$(go env GOPATH)/bin`:
 
 ```bash
-go install github.com/jymchng/litellm-go/cmd/server@latest
+go install github.com/jymchng/litellm-go/cmd/litellm-go@latest
 ```
 
-Run it with your own config file: `server --config config.yaml` (see [Configuration](#configuration)).
+Run it with your own config file: `litellm-go --config config.yaml` (see [Configuration](#configuration)).
 
 ## Quickstart
 
 ```bash
 # build & run (no DB/Redis needed — master-key mode with in-memory store)
 make build
-LITELLM_MASTER_KEY=sk-master-123 PORT=4000 ./bin/server --config configs/config.example.yaml
+LITELLM_MASTER_KEY=sk-master-123 PORT=4000 ./bin/litellm-go --config configs/config.example.yaml
 
 # chat completion
 curl http://localhost:4000/v1/chat/completions \
@@ -179,7 +179,7 @@ The compatibility harness replays `tests/fixtures/compat/*.json` — every fixtu
 ## Layout
 
 ```
-cmd/server/            entrypoint (wiring, graceful shutdown)
+cmd/litellm-go/        entrypoint (wiring, graceful shutdown)
 internal/
   api/                 Fiber transport: routes, handlers, SSE writer, middleware
   core/                request pipeline (rate limits, budgets, guardrails, cache, routing, spend)
