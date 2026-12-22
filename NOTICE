@@ -1,0 +1,8 @@
+This project is an independent Go reimplementation of the behavior of
+BerriAI/litellm (https://github.com/BerriAI/litellm), which is MIT licensed.
+No upstream source code or test files were copied; the upstream repository was
+used as the behavioral and compatibility specification. LiteLLM is a trademark
+of BerriAI; this project is not affiliated with or endorsed by BerriAI.
+Embedded price data (pkg/cost/model_prices.json) is a curated subset of
+LiteLLM's model_prices_and_context_window.json and can be replaced via the
+custom_model_pricing setting.

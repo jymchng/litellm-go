@@ -1,0 +1,15 @@
+{
+  "name": "key_rpm_rate_limit_429",
+  "upstream_tests": ["tests/proxy_server/test_parallel_request_limiter.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/key/generate", "auth": "master",
+      "body": {"rpm_limit": 2},
+      "expect": {"status": 200},
+      "capture": {"rkey": "key"}
+    },
+    {"method": "POST", "path": "/v1/chat/completions", "auth": "{{rkey}}", "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "1"}]}, "expect": {"status": 200}},
+    {"method": "POST", "path": "/v1/chat/completions", "auth": "{{rkey}}", "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "2"}]}, "expect": {"status": 200}},
+    {"method": "POST", "path": "/v1/chat/completions", "auth": "{{rkey}}", "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "3"}]}, "expect": {"status": 429}}
+  ]
+}

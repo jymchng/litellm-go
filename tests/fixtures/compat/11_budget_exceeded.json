@@ -1,0 +1,17 @@
+{
+  "name": "budget_exceeded_429",
+  "upstream_tests": ["tests/proxy_server/test_budget.py", "tests/proxy_server/test_max_budget_exceeded_error.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/key/generate", "auth": "master",
+      "body": {"max_budget": 0.0},
+      "expect": {"status": 200},
+      "capture": {"bkey": "key"}
+    },
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "{{bkey}}",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "x"}]},
+      "expect": {"status": 429, "types": {"error.message": "string"}}
+    }
+  ]
+}

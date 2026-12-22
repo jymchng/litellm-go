@@ -1,0 +1,21 @@
+{
+  "name": "organization_lifecycle",
+  "upstream_tests": ["tests/proxy_server/test_org_endpoints.py", "tests/proxy_server/test_organization_workflows.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/organization/new", "auth": "master",
+      "body": {"organization_alias": "acme"},
+      "expect": {"status": 200, "types": {"organization_id": "string"}},
+      "capture": {"org": "organization_id"}
+    },
+    {
+      "method": "GET", "path": "/organization/info?organization_id={{org}}", "auth": "master",
+      "expect": {"status": 200, "paths": {"organization_info.organization_alias": "acme"}}
+    },
+    {
+      "method": "POST", "path": "/organization/delete", "auth": "master",
+      "body": {"organization_ids": ["{{org}}"]},
+      "expect": {"status": 200}
+    }
+  ]
+}

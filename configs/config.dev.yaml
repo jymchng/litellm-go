@@ -1,0 +1,12 @@
+# Development profile: in-memory store, local ollama only.
+model_list:
+  - model_name: llama3.1-8b
+    litellm_params:
+      model: ollama/llama3.1-8b
+      api_base: http://localhost:11434/v1
+router_settings:
+  routing_strategy: least-busy
+general_settings:
+  master_key: sk-dev-master
+litellm_settings:
+  request_timeout: 120

@@ -1,0 +1,4 @@
+bin/
+.env
+*.log
+reports/test-results-raw.json

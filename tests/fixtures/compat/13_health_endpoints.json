@@ -1,0 +1,9 @@
+{
+  "name": "health_liveliness_readiness",
+  "upstream_tests": ["tests/integration/configuration/test_basic_proxy_startup.py", "tests/proxy_server/test_proxy_server.py::test_health"],
+  "steps": [
+    {"method": "GET", "path": "/health/liveliness", "auth": "none", "expect": {"status": 200}},
+    {"method": "GET", "path": "/health/readiness", "auth": "none", "expect": {"status": 200}},
+    {"method": "GET", "path": "/health", "auth": "none", "expect": {"status": 200, "types": {"healthy_count": "number", "healthy_endpoints": "array"}}}
+  ]
+}

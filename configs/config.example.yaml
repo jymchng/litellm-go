@@ -1,0 +1,54 @@
+# LiteLLM-compatible example configuration (development).
+model_list:
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+      rpm: 60
+      timeout: 120
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o-mini          # second deployment -> load-balanced group
+      api_key: os.environ/OPENAI_API_KEY
+      weight: 0.5
+  - model_name: claude-3-5-sonnet
+    litellm_params:
+      model: anthropic/claude-3-5-sonnet-latest
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: gemini-1.5-flash
+    litellm_params:
+      model: gemini/gemini-1.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: llama3.1-8b              # local ollama
+    litellm_params:
+      model: ollama/llama3.1-8b
+      api_base: http://localhost:11434/v1
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  cooldown_time: 5
+  allowed_fails: 3
+  fallbacks:
+    - gpt-4o: ["claude-3-5-sonnet"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  # database_url: os.environ/DATABASE_URL   # uncomment for Postgres persistence
+  # redis_url: os.environ/REDIS_URL         # uncomment for Redis cache + distributed limits
+
+litellm_settings:
+  drop_params: false
+  request_timeout: 600
+  num_retries: 2
+  # cache: true
+  # cache_params: { type: local, ttl: 60 }
+  success_callback: ["prometheus", "logging"]
+  # custom_model_pricing: ./configs/custom_prices.json
+
+guardrails:
+  - guardrail_name: pii-mask
+    mode: ["pre_call"]
+    type: pii
+    pii_action: MASK
+    pii_entities: ["EMAIL_ADDRESS", "PHONE_NUMBER", "SSN", "CREDIT_CARD"]

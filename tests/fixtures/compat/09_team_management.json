@@ -1,0 +1,21 @@
+{
+  "name": "team_management",
+  "upstream_tests": ["tests/proxy_server/test_team_management.py::test_team_new", "tests/proxy_server/test_team_update.py", "tests/proxy_server/test_team_delete.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/team/new", "auth": "master",
+      "body": {"team_alias": "eng", "members_with_roles": [{"user_id": "u1", "role": "admin"}], "max_budget": 500.0},
+      "expect": {"status": 200, "types": {"team_id": "string"}},
+      "capture": {"team": "team_id"}
+    },
+    {
+      "method": "GET", "path": "/team/info?team_id={{team}}", "auth": "master",
+      "expect": {"status": 200, "paths": {"team_info.team_alias": "eng"}, "types": {"keys": "array"}}
+    },
+    {
+      "method": "POST", "path": "/team/delete", "auth": "master",
+      "body": {"team_ids": ["{{team}}"]},
+      "expect": {"status": 200, "types": {"deleted_keys": "array"}}
+    }
+  ]
+}

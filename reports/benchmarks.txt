@@ -1,0 +1,13 @@
+goos: linux
+goarch: amd64
+pkg: litellm-go/tests/unit
+cpu: Intel(R) Xeon(R) Processor
+BenchmarkRouterSelect-2             	    2000	       591.6 ns/op
+BenchmarkAuthenticateMasterKey-2    	    2000	       223.5 ns/op
+BenchmarkAuthenticateVirtualKey-2   	    2000	       328.8 ns/op
+BenchmarkCacheKeyBuild-2            	    2000	     18495 ns/op
+BenchmarkCacheOps-2                 	    2000	       398.3 ns/op
+BenchmarkCostCalc-2                 	    2000	        31.19 ns/op
+BenchmarkChunkMarshal-2             	    2000	       833.8 ns/op
+PASS
+ok  	litellm-go/tests/unit	0.055s

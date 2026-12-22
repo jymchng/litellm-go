@@ -1,0 +1,752 @@
+{
+ "summary": {
+  "VERIFIED": 17,
+  "TESTED": 24,
+  "IMPLEMENTED": 24,
+  "NOT_STARTED (documented)": 1,
+  "IN_PROGRESS": 6,
+  "NOT_STARTED": 9,
+  "TESTED (memory-store equivalence)": 1
+ },
+ "total_features": 82,
+ "features": [
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /v1/chat/completions",
+   "upstream_impl": "litellm/proxy/chat_endpoints.py",
+   "upstream_tests": "tests/local_testing/test_chat_completion.py",
+   "go_impl": "internal/api/handlers_model.go + core",
+   "go_tests": "integration/server_test.go; compat 01",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "Streaming chat completions (SSE)",
+   "upstream_impl": "StreamingCustomLLM/logging handler",
+   "upstream_tests": "tests/local_testing/test_streaming.py",
+   "go_impl": "api/sse.go + core relay",
+   "go_tests": "integration/streaming_test.go; compat 02",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "stream_options.include_usage",
+   "upstream_impl": "chat_endpoints passthrough",
+   "upstream_tests": "test_streaming usage tests",
+   "go_impl": "core relay final usage chunk",
+   "go_tests": "streaming_test.go (usage chunk shape)",
+   "status": "TESTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "Tool calls (non-stream)",
+   "upstream_impl": "provider transformations",
+   "upstream_tests": "tests/local_testing/test_tool_call.py",
+   "go_impl": "anthropic/cohere transforms; openai passthrough",
+   "go_tests": "internal/providers/providers_test.go",
+   "status": "TESTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /v1/completions (text)",
+   "upstream_impl": "completion endpoints",
+   "upstream_tests": "tests/local_testing/test_completion.py",
+   "go_impl": "openai native + chat-conversion fallback",
+   "go_tests": "(covered via providers; no dedicated fixture)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /v1/embeddings",
+   "upstream_impl": "embeddings endpoints",
+   "upstream_tests": "tests/local_testing/test_embedding.py",
+   "go_impl": "openai/gemini/cohere adapters",
+   "go_tests": "integration/server_test.go; compat 03",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "GET /v1/models, /v1/models/{id}",
+   "upstream_impl": "model list endpoints",
+   "upstream_tests": "tests/local_testing/test_get_models.py",
+   "go_impl": "router groups + aliases",
+   "go_tests": "integration/server_test.go; compat 04",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "GET /model/info",
+   "upstream_impl": "model_info endpoint",
+   "upstream_tests": "tests/proxy_server/test_model_info.py",
+   "go_impl": "handlers_misc.go (redacted)",
+   "go_tests": "compat 18",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /v1/images/generations",
+   "upstream_impl": "image gen",
+   "upstream_tests": "tests/image_gen_tests",
+   "go_impl": "openai passthrough",
+   "go_tests": "(via provider; no fixture)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /v1/images/edits",
+   "upstream_impl": "image edits",
+   "upstream_tests": "tests/image_gen_tests",
+   "go_impl": "explicit 400 unsupported",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED (documented)"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /v1/audio/speech",
+   "upstream_impl": "tts",
+   "upstream_tests": "tests/audio_tests",
+   "go_impl": "openai passthrough binary",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /v1/audio/transcriptions, translations",
+   "upstream_impl": "stt",
+   "upstream_tests": "tests/audio_tests",
+   "go_impl": "multipart forward",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "POST /rerank",
+   "upstream_impl": "rerank endpoint",
+   "upstream_tests": "tests/rerank_tests",
+   "go_impl": "cohere adapter + endpoint",
+   "go_tests": "(via provider)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "Arbitrary provider params passthrough",
+   "upstream_impl": "kwargs passthrough",
+   "upstream_tests": "tests/local_testing extra param tests",
+   "go_impl": "ExtraParams capture + merge",
+   "go_tests": "providers_test.go; integration extra-param test",
+   "status": "TESTED"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "drop_params / UnsupportedParamsError",
+   "upstream_impl": "param validation",
+   "upstream_tests": "tests/local_testing/test_unsupported_params.py",
+   "go_impl": "errors.UnsupportedParamsError + drop flag",
+   "go_tests": "unit errors tests (semantics)",
+   "status": "IN_PROGRESS"
+  },
+  {
+   "section": "1. Model APIs",
+   "feature": "Batches / Files / Vector stores / MCP / Realtime / Responses API",
+   "upstream_impl": "several endpoint groups",
+   "upstream_tests": "tests/responses_api_tests etc.",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Multiple deployments per model group",
+   "upstream_impl": "router",
+   "upstream_tests": "tests/router_tests/test_basic_router.py",
+   "go_impl": "router groups",
+   "go_tests": "integration (gpt-4o has 2 deployments)",
+   "status": "TESTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "simple-shuffle / weighted",
+   "upstream_impl": "default strategy",
+   "upstream_tests": "test_weighted_selection",
+   "go_impl": "strategyWeighted",
+   "go_tests": "unit TestWeightedDistribution",
+   "status": "TESTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "round-robin",
+   "upstream_impl": "strategy",
+   "upstream_tests": "router tests",
+   "go_impl": "strategyRoundRobin",
+   "go_tests": "unit TestRouterRoundRobin",
+   "status": "TESTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "least-busy",
+   "upstream_impl": "strategy",
+   "upstream_tests": "tests/router_tests/test_least_busy.py",
+   "go_impl": "strategyLeastBusy",
+   "go_tests": "unit TestLeastBusy; integration failover",
+   "status": "TESTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "latency-based-routing",
+   "upstream_impl": "strategy",
+   "upstream_tests": "test_lowest_latency",
+   "go_impl": "strategyLatencyEMA",
+   "go_tests": "(EMA maintained; selection untested)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "usage-based-routing",
+   "upstream_impl": "rpm headroom",
+   "upstream_tests": "tests/router_tests/test_usage_tracking.py",
+   "go_impl": "strategyUsageBased",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "cost-based-routing",
+   "upstream_impl": "\u2014",
+   "upstream_tests": "\u2014",
+   "go_impl": "strategyCostBased",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Cooldowns (allowed_fails + cooldown_time)",
+   "upstream_impl": "cooldown manager",
+   "upstream_tests": "tests/router_tests/test_router_cooldowns.py",
+   "go_impl": "Deployment cooldown, 429/401 immediate",
+   "go_tests": "unit TestRouterCooldownOnRateLimit; integration failover",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Retries with backoff",
+   "upstream_impl": "exponential + jitter, Retry-After",
+   "upstream_tests": "router retry tests",
+   "go_impl": "execute loop backoff",
+   "go_tests": "integration TestFailoverOnRateLimit",
+   "status": "TESTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Model fallbacks (standard)",
+   "upstream_impl": "fallbacks list",
+   "upstream_tests": "tests/router_tests/test_fallback.py",
+   "go_impl": "Router.FallbacksFor",
+   "go_tests": "unit TestRouterFallbacks",
+   "status": "TESTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "context_window_fallbacks",
+   "upstream_impl": "\u2014",
+   "upstream_tests": "router tests",
+   "go_impl": "implemented in execute",
+   "go_tests": "(no dedicated test)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "content_policy_fallbacks",
+   "upstream_impl": "\u2014",
+   "upstream_tests": "router tests",
+   "go_impl": "implemented in execute",
+   "go_tests": "(no dedicated test)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "model_group_alias",
+   "upstream_impl": "router setting",
+   "upstream_tests": "router tests",
+   "go_impl": "aliases map",
+   "go_tests": "config validation",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Deployment health checks",
+   "upstream_impl": "/health per-deployment",
+   "upstream_tests": "proxy health tests",
+   "go_impl": "provider ListModels probe",
+   "go_tests": "integration TestHealthEndpoints; compat 13",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Pre-call checks (context window, rpm)",
+   "upstream_impl": "enable_pre_call_checks",
+   "upstream_tests": "router pre-call tests",
+   "go_impl": "rpm pre-check implemented; context-window check not wired",
+   "go_tests": "\u2014",
+   "status": "IN_PROGRESS"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Timeout per deployment",
+   "upstream_impl": "litellm_params.timeout",
+   "upstream_tests": "router timeout tests",
+   "go_impl": "per-config http client timeout",
+   "go_tests": "(config plumbing)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "2. Router & resilience",
+   "feature": "Concurrency controls (max_parallel_requests)",
+   "upstream_impl": "limiter",
+   "upstream_tests": "parallel limiter tests",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Master key auth",
+   "upstream_impl": "auth checks",
+   "upstream_tests": "tests/proxy_server/test_auth.py",
+   "go_impl": "Authenticator master path",
+   "go_tests": "unit TestAuthMasterKey; integration TestAuthRequired",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Virtual keys (hashed, generate once)",
+   "upstream_impl": "LiteLLM_VerificationToken",
+   "upstream_tests": "tests/proxy_server/test_key_generate.py",
+   "go_impl": "keys + SHA-256 storage",
+   "go_tests": "unit TestAuthVirtualKeyLifecycle; compat 07",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "/key/update, /key/delete, /key/info",
+   "upstream_impl": "key mgmt endpoints",
+   "upstream_tests": "test_key_update/delete/info",
+   "go_impl": "handlers_keys.go",
+   "go_tests": "integration TestKeyUpdateDeleteLifecycle; compat 08",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "/key/block, /key/unblock",
+   "upstream_impl": "block endpoints",
+   "upstream_tests": "key block tests",
+   "go_impl": "handlers_keys.go",
+   "go_tests": "integration TestKeyBlockUnblock",
+   "status": "TESTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Key expiry",
+   "upstream_impl": "expires column",
+   "upstream_tests": "key expiry tests",
+   "go_impl": "expiry check in auth",
+   "go_tests": "unit (expired key 401)",
+   "status": "TESTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Key model allowlist",
+   "upstream_impl": "models column",
+   "upstream_tests": "key model access tests",
+   "go_impl": "CheckModelAccess",
+   "go_tests": "unit + integration (403)",
+   "status": "TESTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Key rpm/tpm limits",
+   "upstream_impl": "parallel request limiter",
+   "upstream_tests": "tests/proxy_server/test_parallel_request_limiter.py",
+   "go_impl": "ratelimit pre/post call",
+   "go_tests": "integration TestKeyRPMLimit; compat 12",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Teams CRUD",
+   "upstream_impl": "LiteLLM_TeamTable",
+   "upstream_tests": "tests/proxy_server/test_team_management.py",
+   "go_impl": "handlers_mgmt.go",
+   "go_tests": "integration TestTeamLifecycle/Update; compat 09",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Team budget + spend",
+   "upstream_impl": "team spend tracking",
+   "upstream_tests": "team budget tests",
+   "go_impl": "team max_budget + spend updates",
+   "go_tests": "integration TestTeamLifecycle (spend>0)",
+   "status": "TESTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Users CRUD + user keys",
+   "upstream_impl": "LiteLLM_UserTable",
+   "upstream_tests": "tests/proxy_server/test_user.py",
+   "go_impl": "handlers_mgmt.go",
+   "go_tests": "integration TestUserNewGeneratesKey; compat 10",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Organizations CRUD",
+   "upstream_impl": "LiteLLM_OrganizationTable",
+   "upstream_tests": "tests/proxy_server/test_org_endpoints.py",
+   "go_impl": "handlers_mgmt.go",
+   "go_tests": "integration TestOrganizationLifecycle; compat 15",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Budgets CRUD (budget table)",
+   "upstream_impl": "LiteLLM_BudgetTable",
+   "upstream_tests": "budget tests",
+   "go_impl": "handlers_mgmt.go",
+   "go_tests": "(CRUD untested; reset loop tested via store)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Budget resets (duration)",
+   "upstream_impl": "budget_reset_at job",
+   "upstream_tests": "tests/proxy_server/test_budget_duration*.py",
+   "go_impl": "budget.ResetLoop + store resets",
+   "go_tests": "(loop untested; logic unit-ready)",
+   "status": "IN_PROGRESS"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "RBAC (proxy_admin roles)",
+   "upstream_impl": "role checks",
+   "upstream_tests": "admin endpoint tests",
+   "go_impl": "UserRole proxy_admin \u2192 admin",
+   "go_tests": "(admin grant path untested)",
+   "status": "IN_PROGRESS"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Team-scoped admin permissions",
+   "upstream_impl": "team_member_permissions",
+   "upstream_tests": "team permission tests",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "JWT auth",
+   "upstream_impl": "enterprise JWT",
+   "upstream_tests": "tests/jwt_tests",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "SSO / UI session auth",
+   "upstream_impl": "enterprise SSO",
+   "upstream_tests": "tests/sso_tests",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "IP restrictions",
+   "upstream_impl": "key metadata",
+   "upstream_tests": "\u2014",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "3. Auth & management",
+   "feature": "Key rotation / regenerate",
+   "upstream_impl": "/key/regenerate",
+   "upstream_tests": "key tests",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "Cost calculation from price map",
+   "upstream_impl": "model_prices JSON",
+   "upstream_tests": "tests/test_completion_cost*",
+   "go_impl": "pkg/cost (embedded map + custom file)",
+   "go_tests": "unit cost tests",
+   "status": "TESTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "Cached-token pricing",
+   "upstream_impl": "cache_read cost",
+   "upstream_tests": "cost tests",
+   "go_impl": "CostForUsage cached path",
+   "go_tests": "unit TestCostForUsage",
+   "status": "TESTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "spend_logs persistence",
+   "upstream_impl": "LiteLLM_SpendLogs",
+   "upstream_tests": "tests/proxy_server/test_spend_logs.py",
+   "go_impl": "Postgres/Memory store insert",
+   "go_tests": "integration TestSpendLogsAfterRequest; compat 14",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "Atomic key/team/user/org spend updates",
+   "upstream_impl": "spend tracking middleware",
+   "upstream_tests": "spend tests",
+   "go_impl": "additive UPDATEs",
+   "go_tests": "integration (team spend > 0)",
+   "status": "TESTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "/spend/logs (filters + pagination)",
+   "upstream_impl": "spend logs endpoint",
+   "upstream_tests": "spend logs tests",
+   "go_impl": "handlers_spend.go (admin or self)",
+   "go_tests": "integration TestSpendLogsNonAdminSelfOnly",
+   "status": "TESTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "/spend/calc",
+   "upstream_impl": "spend calc",
+   "upstream_tests": "spend tests",
+   "go_impl": "handlers_spend.go",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "/global/spend/{keys,models,provider,logs}",
+   "upstream_impl": "dashboard aggregates",
+   "upstream_tests": "global spend tests",
+   "go_impl": "SQL GROUP BY aggregates",
+   "go_tests": "integration TestGlobalSpendAggregates",
+   "status": "TESTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "Response cache (exact)",
+   "upstream_impl": "DualCache",
+   "upstream_tests": "tests/caching/test_caching.py",
+   "go_impl": "memory + Redis dual",
+   "go_tests": "integration TestCacheHit; compat 16",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "Redis cache",
+   "upstream_impl": "redis cache",
+   "upstream_tests": "tests/caching redis tests",
+   "go_impl": "RedisCache + DualCache",
+   "go_tests": "(fake redis unit tests for limiter; cache adapter uses same client)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "Cache TTL / namespaces",
+   "upstream_impl": "cache params",
+   "upstream_tests": "caching tests",
+   "go_impl": "ttl from config, namespace prefix",
+   "go_tests": "(config plumbing)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "Semantic cache",
+   "upstream_impl": "redis-semantic / local",
+   "upstream_tests": "tests/caching semantic tests",
+   "go_impl": "in-process cosine similarity (0.8 default)",
+   "go_tests": "(Embedder required; not wired to a default)",
+   "status": "IN_PROGRESS"
+  },
+  {
+   "section": "4. Spend, cost, caching",
+   "feature": "no-store / cache control",
+   "upstream_impl": "caching headers",
+   "upstream_tests": "caching tests",
+   "go_impl": "CacheNoStore flag",
+   "go_tests": "(plumbing)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Prometheus metrics (/metrics)",
+   "upstream_impl": "prometheus callback",
+   "upstream_tests": "tests/logging_tests prometheus",
+   "go_impl": "litellm_proxy_* series",
+   "go_tests": "integration TestMetricsEndpoint",
+   "status": "TESTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Structured logging (JSON)",
+   "upstream_impl": "verbose proxy logs",
+   "upstream_tests": "logging tests",
+   "go_impl": "slog JSON, redacted headers",
+   "go_tests": "(manual)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "OpenTelemetry",
+   "upstream_impl": "otel callbacks",
+   "upstream_tests": "logging otel tests",
+   "go_impl": "span-record exporter hook (OTLP endpoint)",
+   "go_tests": "\u2014",
+   "status": "IN_PROGRESS"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Langfuse / LangSmith / Datadog / Arize / Helicone callbacks",
+   "upstream_impl": "integrations",
+   "upstream_tests": "logging tests",
+   "go_impl": "rejected at startup with explicit error",
+   "go_tests": "callbacks.Build validation",
+   "status": "NOT_STARTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Custom webhook callbacks",
+   "upstream_impl": "generic api callback",
+   "upstream_tests": "test_generic_api_callback",
+   "go_impl": "CUSTOM_WEBHOOK_URL hook",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Success/failure/async hooks",
+   "upstream_impl": "callback manager",
+   "upstream_tests": "logging tests",
+   "go_impl": "Registry with async emit",
+   "go_tests": "(emit path exercised in core)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Keyword guardrails",
+   "upstream_impl": "custom guardrails",
+   "upstream_tests": "tests/guardrails_tests",
+   "go_impl": "pre/post call blocking",
+   "go_tests": "integration TestGuardrailKeywordBlock",
+   "status": "TESTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "PII masking",
+   "upstream_impl": "presets",
+   "upstream_tests": "guardrail tests",
+   "go_impl": "regex mask/block",
+   "go_tests": "integration TestGuardrailKeywordBlock (PII path)",
+   "status": "TESTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Custom endpoint guardrails",
+   "upstream_impl": "aim/protecto style",
+   "upstream_tests": "guardrail tests",
+   "go_impl": "HTTP hook with fail_open",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Secrets never stored plaintext",
+   "upstream_impl": "key hashing",
+   "upstream_tests": "tests/check_no_publicly_known_master_key",
+   "go_impl": "SHA-256 only",
+   "go_tests": "unit + /key/info returns hash",
+   "status": "TESTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Header redaction in logs",
+   "upstream_impl": "redact auth",
+   "upstream_tests": "tests/check_example_pii",
+   "go_impl": "RedactHeaders",
+   "go_tests": "\u2014",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "5. Observability, guardrails, security",
+   "feature": "Graceful shutdown",
+   "upstream_impl": "uvicorn lifespan",
+   "upstream_tests": "basic proxy startup tests",
+   "go_impl": "signal + drain 30s",
+   "go_tests": "(manual; hooks exist)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "6. Deployment & infra",
+   "feature": "PostgreSQL persistence",
+   "upstream_impl": "Prisma + migrations",
+   "upstream_tests": "tests/integration/database",
+   "go_impl": "pgx + embedded idempotent migrations",
+   "go_tests": "(live-DB tests behind TEST_DATABASE_URL, documented)",
+   "status": "TESTED (memory-store equivalence)"
+  },
+  {
+   "section": "6. Deployment & infra",
+   "feature": "Redis integration",
+   "upstream_impl": "optional redis",
+   "upstream_tests": "caching/ratelimit tests",
+   "go_impl": "optional, graceful fallback to memory",
+   "go_tests": "fake-redis unit tests",
+   "status": "TESTED"
+  },
+  {
+   "section": "6. Deployment & infra",
+   "feature": "Health/readiness/liveliness",
+   "upstream_impl": "proxy endpoints",
+   "upstream_tests": "basic startup tests",
+   "go_impl": "handlers_misc.go",
+   "go_tests": "integration + compat 13",
+   "status": "VERIFIED"
+  },
+  {
+   "section": "6. Deployment & infra",
+   "feature": "Docker + compose",
+   "upstream_impl": "docker-compose",
+   "upstream_tests": "\u2014",
+   "go_impl": "multi-stage Dockerfile + compose",
+   "go_tests": "(build documented)",
+   "status": "IMPLEMENTED"
+  },
+  {
+   "section": "6. Deployment & infra",
+   "feature": "Config: YAML + env + os.environ/",
+   "upstream_impl": "proxy_config.yaml",
+   "upstream_tests": "documentation tests",
+   "go_impl": "internal/config",
+   "go_tests": "unit config tests",
+   "status": "TESTED"
+  },
+  {
+   "section": "6. Deployment & infra",
+   "feature": "DB-backed config (config table)",
+   "upstream_impl": "config in DB",
+   "upstream_tests": "config tests",
+   "go_impl": "not implemented",
+   "go_tests": "\u2014",
+   "status": "NOT_STARTED"
+  }
+ ]
+}

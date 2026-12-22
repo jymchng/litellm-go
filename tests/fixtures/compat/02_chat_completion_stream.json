@@ -1,0 +1,11 @@
+{
+  "name": "chat_completion_stream_framing",
+  "upstream_tests": ["tests/local_testing/test_streaming.py::test_streaming", "tests/test_litellm_rust/chat_completions/test_streaming.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "master",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "stream"}], "stream": true, "stream_options": {"include_usage": true}},
+      "expect": {"status": 200}
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "auth_missing_and_invalid_key_401",
+  "upstream_tests": ["tests/proxy_server/test_proxy_server.py::test_invalid_auth", "tests/proxy_server/test_auth.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "none",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "x"}]},
+      "expect": {"status": 401, "paths": {"error.type": "invalid_request_error"}}
+    },
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "sk-invalid-key-xyz",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "x"}]},
+      "expect": {"status": 401, "paths": {"error.code": "invalid_api_key"}}
+    }
+  ]
+}

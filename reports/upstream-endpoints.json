@@ -1,0 +1,4950 @@
+{
+ "total_unique_routes": 989,
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/moyai/connect/start",
+   "defined_in": "litellm/proxy/moyai_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/ping",
+   "defined_in": "litellm/proxy/caching_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/delete",
+   "defined_in": "litellm/proxy/caching_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/redis/info",
+   "defined_in": "litellm/proxy/caching_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/flushall",
+   "defined_in": "litellm/proxy/caching_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/lazy/warm/{name}",
+   "defined_in": "litellm/proxy/_lazy_features.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/plugins",
+   "defined_in": "litellm/proxy/plugin_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/plugins/auth-token",
+   "defined_in": "litellm/proxy/plugin_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/a2a-agents",
+   "defined_in": "litellm/proxy/chat_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/mcp-servers",
+   "defined_in": "litellm/proxy/chat_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/models",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/models",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/models/{model_id}",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/models/{model_id}",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/chat/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/engines/{model:path}/chat/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/deployments/{model:path}/chat/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/engines/{model:path}/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/deployments/{model:path}/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/embeddings",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/embeddings",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/engines/{model:path}/embeddings",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/deployments/{model:path}/embeddings",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/moderations",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/moderations",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/audio/speech",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/audio/speech",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/audio/transcriptions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/audio/transcriptions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/utils/token_counter",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/utils/supported_openai_params",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/utils/model_info",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/utils/transform_request",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/model/info",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/streaming_metrics",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/metrics",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/metrics/slow_responses",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/metrics/exceptions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/info",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/model/info",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/deprecations",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/model/deprecations",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model_group/info",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/settings",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/alerting/settings",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/queue/chat/completions",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/login",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/login/resume",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/login",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/login",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v3/login/exchange",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/invitation/new",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/invitation/info",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/invitation/update",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/invitation/delete",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config/update",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config/field/update",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/field/info",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/list",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config/field/delete",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config/callback/delete",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/config/callbacks",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/yaml",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/reload/model_cost_map",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/schedule/model_cost_map_reload",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/schedule/model_cost_map_reload",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/schedule/model_cost_map_reload/status",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/cost_map/source",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/reload/anthropic_beta_headers",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "POST",
+   "path": "/schedule/anthropic_beta_headers_reload",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/schedule/anthropic_beta_headers_reload",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/schedule/anthropic_beta_headers_reload/status",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/adaptive_router/state",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/routes",
+   "defined_in": "litellm/proxy/proxy_server.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/pass_through_endpoint",
+   "defined_in": "litellm/proxy/pass_through_endpoints/pass_through_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/pass_through_endpoint/team/{team_id}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/pass_through_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config/pass_through_endpoint/{endpoint_id}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/pass_through_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config/pass_through_endpoint",
+   "defined_in": "litellm/proxy/pass_through_endpoints/pass_through_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/config/pass_through_endpoint",
+   "defined_in": "litellm/proxy/pass_through_endpoints/pass_through_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/backend-api/codex/{endpoint}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/codex_passthrough_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/backend-api/codex/{endpoint}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/codex_passthrough_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/laya/v1/systemone",
+   "defined_in": "litellm/proxy/pass_through_endpoints/llm_passthrough_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/bespoke/v1/systemone",
+   "defined_in": "litellm/proxy/pass_through_endpoints/llm_passthrough_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/comprehendmedical/{operation}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/llm_passthrough_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/comprehendmedical",
+   "defined_in": "litellm/proxy/pass_through_endpoints/llm_passthrough_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/transcribe/{operation}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/llm_passthrough_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/transcribe",
+   "defined_in": "litellm/proxy/pass_through_endpoints/llm_passthrough_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/status",
+   "defined_in": "litellm/proxy/pass_through_endpoints/antigravity_subscription.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1internal:{method}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/antigravity_subscription.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1internal/operations/{operation}",
+   "defined_in": "litellm/proxy/pass_through_endpoints/antigravity_subscription.py"
+  },
+  {
+   "method": "GET",
+   "path": "/cloudzero/settings",
+   "defined_in": "litellm/proxy/spend_tracking/cloudzero_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/cloudzero/settings",
+   "defined_in": "litellm/proxy/spend_tracking/cloudzero_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cloudzero/init",
+   "defined_in": "litellm/proxy/spend_tracking/cloudzero_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cloudzero/dry-run",
+   "defined_in": "litellm/proxy/spend_tracking/cloudzero_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cloudzero/export",
+   "defined_in": "litellm/proxy/spend_tracking/cloudzero_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/cloudzero/delete",
+   "defined_in": "litellm/proxy/spend_tracking/cloudzero_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/vantage/settings",
+   "defined_in": "litellm/proxy/spend_tracking/vantage_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/vantage/settings",
+   "defined_in": "litellm/proxy/spend_tracking/vantage_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vantage/init",
+   "defined_in": "litellm/proxy/spend_tracking/vantage_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vantage/dry-run",
+   "defined_in": "litellm/proxy/spend_tracking/vantage_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vantage/export",
+   "defined_in": "litellm/proxy/spend_tracking/vantage_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/vantage/delete",
+   "defined_in": "litellm/proxy/spend_tracking/vantage_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/keys",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/users",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/tags",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/activity",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/activity/model",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/activity/exceptions/deployment",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/activity/exceptions",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/capture_rate",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/provider",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/report",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/key/spend/report",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user/spend/report",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/spend/report",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/organization/spend/report",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/all_tag_names",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/tags",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/spend/calculate",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/logs/v2",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/logs/ui",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/logs/ui/{request_id}",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/logs",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/global/spend/reset",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/global/spend/refresh",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/logs",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/keys",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/teams",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/all_end_users",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/global/spend/end_users",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/spend/models",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/provider/budgets",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend/logs/session/ui",
+   "defined_in": "litellm/proxy/spend_tracking/spend_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/users/me",
+   "defined_in": "litellm/proxy/management/users/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/model_hub",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/agent_hub",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/mcp_hub",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/skill_hub",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/model_hub/info",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/providers",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/providers/fields",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/complexity_router/scorer_defaults",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/complexity_router/fuse_presets",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/litellm_model_cost_map",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/litellm_blog_posts",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/autorouter_presets",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/endpoints",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/agents/fields",
+   "defined_in": "litellm/proxy/public_endpoints/public_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model_hub",
+   "defined_in": "litellm/proxy/public_endpoints/public_v1/model_hub.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model_hub/{facet}",
+   "defined_in": "litellm/proxy/public_endpoints/public_v1/model_hub.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/systemone",
+   "defined_in": "litellm/proxy/decisions_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/systemone",
+   "defined_in": "litellm/proxy/decisions_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/decisions",
+   "defined_in": "litellm/proxy/decisions_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/decisions",
+   "defined_in": "litellm/proxy/decisions_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/extraction",
+   "defined_in": "litellm/proxy/decisions_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/extraction",
+   "defined_in": "litellm/proxy/decisions_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/fine_tuning/jobs",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/fine_tuning/jobs",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/fine_tuning/jobs/{fine_tuning_job_id:path}",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/fine_tuning/jobs/{fine_tuning_job_id:path}",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/fine_tuning/jobs",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/fine_tuning/jobs",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/fine_tuning/jobs/{fine_tuning_job_id:path}/cancel",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/fine_tuning/jobs/{fine_tuning_job_id:path}/cancel",
+   "defined_in": "litellm/proxy/fine_tuning_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/videos",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/videos",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/videos",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/videos",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/videos/{video_id}",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/videos/{video_id}",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/videos/{video_id}/content",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/videos/{video_id}/content",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/videos/{video_id}/remix",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/videos/{video_id}/remix",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/videos/characters",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/videos/characters",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/videos/characters/{character_id}",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/videos/characters/{character_id}",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/videos/edits",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/videos/edits",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/videos/extensions",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/videos/extensions",
+   "defined_in": "litellm/proxy/video_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/containers",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/containers",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/containers",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/containers",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/containers/{container_id}",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/containers/{container_id}",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/containers/{container_id}",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/containers/{container_id}",
+   "defined_in": "litellm/proxy/container_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/credentials",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/credentials",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/credentials/by_name/{credential_name:path}",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/credentials/{credential_name:path}/jwks",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/credentials/by_model/{model_id}",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/credentials/user_connections",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/credentials/{credential_name:path}/user_connection/start",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/credentials/{credential_name:path}/user_connection/poll",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/credentials/{credential_name:path}/user_connection",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/credentials/{credential_name:path}",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/credentials/{credential_name:path}",
+   "defined_in": "litellm/proxy/credential_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/credentials/nvidia_nim/models",
+   "defined_in": "litellm/proxy/credential_endpoints/nim_model_discovery.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policies/resolve",
+   "defined_in": "litellm/proxy/policy_engine/policy_resolve_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policies/attachments/estimate-impact",
+   "defined_in": "litellm/proxy/policy_engine/policy_resolve_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/list",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policies",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/name/{policy_name}/versions",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policies/name/{policy_name}/versions",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/policies/{policy_id}/status",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/compare",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/policies/name/{policy_name}/all-versions",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/{policy_id}",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/policies/{policy_id}",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/policies/{policy_id}",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/{policy_id}/resolved-guardrails",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policies/test-pipeline",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/attachments/list",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policies/attachments",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/attachments/{attachment_id}",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/policies/attachments/{attachment_id}",
+   "defined_in": "litellm/proxy/policy_engine/policy_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/authorize/mcp-session",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{mcp_server_name}/authorize",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/authorize",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{mcp_server_name}/token",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/token",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/authorize/flow",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/authorize/complete",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/revoke",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/introspect",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/litellm-cli-auth",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/callback",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/oauth-protected-resource",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/oauth-authorization-server",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/openid-configuration",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/jwks.json",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{mcp_server_name}/register",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/register",
+   "defined_in": "litellm/proxy/mcp_server/discoverable_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tools/list",
+   "defined_in": "litellm/proxy/mcp_server/rest_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/tools/call",
+   "defined_in": "litellm/proxy/mcp_server/rest_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/test/connection",
+   "defined_in": "litellm/proxy/mcp_server/rest_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/test/tools/list",
+   "defined_in": "litellm/proxy/mcp_server/rest_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/oauth-authorization-server/{root_path:path}/v1/mcp/oauth",
+   "defined_in": "litellm/proxy/mcp_server/byok_oauth_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/mcp/oauth/authorize",
+   "defined_in": "litellm/proxy/mcp_server/byok_oauth_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/mcp/oauth/authorize",
+   "defined_in": "litellm/proxy/mcp_server/byok_oauth_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/mcp/oauth/token",
+   "defined_in": "litellm/proxy/mcp_server/byok_oauth_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/usage/overview",
+   "defined_in": "litellm/proxy/guardrails/usage_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/usage/detail/{guardrail_id}",
+   "defined_in": "litellm/proxy/guardrails/usage_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/usage/logs",
+   "defined_in": "litellm/proxy/guardrails/usage_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policies/usage/overview",
+   "defined_in": "litellm/proxy/guardrails/usage_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/list",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/guardrails/list",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/guardrails",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/guardrails/{guardrail_id}",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/guardrails/{guardrail_id}",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/guardrails/register",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/submissions",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/submissions/{guardrail_id}",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/guardrails/submissions/{guardrail_id}/approve",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/guardrails/submissions/{guardrail_id}/reject",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/guardrails/{guardrail_id}",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/{guardrail_id}",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/{guardrail_id}/info",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/ui/add_guardrail_settings",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/ui/category_yaml/{category_name}",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/ui/major_airlines",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/guardrails/validate_blocked_words_file",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/guardrails/ui/provider_specific_params",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/guardrails/test_custom_code",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/guardrails/apply_guardrail",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/apply_guardrail",
+   "defined_in": "litellm/proxy/guardrails/guardrail_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1beta/agents",
+   "defined_in": "litellm/proxy/google_endpoints/agents_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1beta/agents",
+   "defined_in": "litellm/proxy/google_endpoints/agents_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1beta/agents/{name}",
+   "defined_in": "litellm/proxy/google_endpoints/agents_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1beta/agents/{name}",
+   "defined_in": "litellm/proxy/google_endpoints/agents_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1beta/agents/{name}/versions",
+   "defined_in": "litellm/proxy/google_endpoints/agents_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1beta/models/{model_name:path}:generateContent",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/models/{model_name:path}:generateContent",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1beta/models/{model_name:path}:streamGenerateContent",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/models/{model_name:path}:streamGenerateContent",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1beta/models/{model_name:path}:countTokens",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/models/{model_name:path}:countTokens",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1beta/interactions",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/interactions",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1beta/interactions/{interaction_id}",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/interactions/{interaction_id}",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1beta/interactions/{interaction_id}",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/interactions/{interaction_id}",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1beta/interactions/{interaction_id}/cancel",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/interactions/{interaction_id}/cancel",
+   "defined_in": "litellm/proxy/google_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{provider}/v1/files",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/files",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/files",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{provider}/v1/files/{file_id:path}/content",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/files/{file_id:path}/content",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/files/{file_id:path}/content",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{provider}/v1/files/{file_id:path}",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/files/{file_id:path}",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/files/{file_id:path}",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/{provider}/v1/files/{file_id:path}",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/files/{file_id:path}",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/files/{file_id:path}",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{provider}/v1/files",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/files",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/files",
+   "defined_in": "litellm/proxy/openai_files_endpoints/files_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/rag/ingest",
+   "defined_in": "litellm/proxy/rag_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/rag/ingest",
+   "defined_in": "litellm/proxy/rag_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/rag/query",
+   "defined_in": "litellm/proxy/rag_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/rag/query",
+   "defined_in": "litellm/proxy/rag_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/responses",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/responses",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/responses",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/cursor/models",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/cursor/v1/models",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cursor/chat/completions",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/responses/{response_id}",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/responses/{response_id}",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/openai/v1/responses/{response_id}",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/responses/{response_id}",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/responses/{response_id}",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/openai/v1/responses/{response_id}",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/responses/{response_id}/input_items",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/responses/{response_id}/input_items",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/openai/v1/responses/{response_id}/input_items",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/responses/compact",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/responses/compact",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/responses/compact",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/responses/input_tokens",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/responses/input_tokens",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/responses/input_tokens",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/responses/{response_id}/cancel",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/responses/{response_id}/cancel",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/responses/{response_id}/cancel",
+   "defined_in": "litellm/proxy/response_api_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/artifact/list",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/public/artifact",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/public/artifact/upload",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/artifact/{artifact_id}",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/artifact/{artifact_id}",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/artifact/{artifact_id}",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/artifact/{artifact_id}/comments",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/artifact/{artifact_id}/comments",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/artifact/{artifact_id}/comments/{comment_id}",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/artifact/{artifact_id}/comments/{comment_id}",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/artifact/sharing_limit/list",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/artifact/sharing_limit/effective",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/artifact/sharing_limit/gateway",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/artifact/sharing_limit/gateway",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/artifact/sharing_limit/{level}/{target_id:path}",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/artifact/sharing_limit/{level}/{target_id:path}",
+   "defined_in": "litellm/proxy/artifacts/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/summary",
+   "defined_in": "litellm/proxy/control_plane/usage/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/daily",
+   "defined_in": "litellm/proxy/control_plane/usage/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/top",
+   "defined_in": "litellm/proxy/control_plane/usage/router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{dataplane_id}",
+   "defined_in": "litellm/proxy/control_plane/dataplanes/router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/{dataplane_id}",
+   "defined_in": "litellm/proxy/control_plane/dataplanes/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{dataplane_id}",
+   "defined_in": "litellm/proxy/control_plane/dataplanes/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{dataplane_id}/health",
+   "defined_in": "litellm/proxy/control_plane/dataplanes/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{dataplane_id}/whoami",
+   "defined_in": "litellm/proxy/control_plane/dataplanes/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/me",
+   "defined_in": "litellm/proxy/control_plane/auth/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/drift",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/teams",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/teams/adopt",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/teams/{fleet_team_id}",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/teams/{fleet_team_id}/status",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/teams/{fleet_team_id}",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/teams/{fleet_team_id}/release",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/models/adopt",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/models/{fleet_model_id}",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/models/{fleet_model_id}/status",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/models/{fleet_model_id}",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/models/{fleet_model_id}/release",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/models/managed",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/models/{fleet_model_id}/desired",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/keys/adopt",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/keys/{fleet_key_id}",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/keys/{fleet_key_id}/status",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/keys/{fleet_key_id}",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/keys/{fleet_key_id}/release",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/keys",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/keys/{fleet_key_id}/desired",
+   "defined_in": "litellm/proxy/control_plane/fleet/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/ocsf",
+   "defined_in": "litellm/proxy/control_plane/audit/router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{name}",
+   "defined_in": "litellm/proxy/control_plane/roles/router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/{name}",
+   "defined_in": "litellm/proxy/control_plane/roles/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/healthz",
+   "defined_in": "litellm/proxy/control_plane/health/router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/readyz",
+   "defined_in": "litellm/proxy/control_plane/health/router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{provider}/v1/batches",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/batches",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/batches",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{provider}/v1/batches/{batch_id:path}",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/batches/{batch_id:path}",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/batches/{batch_id:path}",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{provider}/v1/batches",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/batches",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/batches",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{provider}/v1/batches/{batch_id:path}/cancel",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/batches/{batch_id:path}/cancel",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/batches/{batch_id:path}/cancel",
+   "defined_in": "litellm/proxy/batches_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/prompts/list",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/prompts/{prompt_id}/versions",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/prompts/{prompt_id}",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/prompts/{prompt_id}/info",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/prompts",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/prompts/{prompt_id}",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/prompts/{prompt_id}",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/prompts/{prompt_id}",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/prompts/test",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/utils/dotprompt_json_converter",
+   "defined_in": "litellm/proxy/prompts/prompt_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/a2a/discover",
+   "defined_in": "litellm/proxy/a2a/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{submission_id}",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_submissions.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{submission_id}/archive",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_submissions.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{submission_id}/approve",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_submissions.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{submission_id}/reject",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_submissions.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{submission_id}",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_submissions.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{submission_id}/upload",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_submissions.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{submission_id}/withdraw",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_submissions.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{name}",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{name}/publish",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{name}/unpublish",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/upload",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/import",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{name}/refresh",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/scan",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{name}/upload",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{name}/versions",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{name}/versions/{version_id}",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{name}/versions/{version_id}/archive",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/{name}/versions/{version_id}/restore",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{name}/archive",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{name}/content",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_hub_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/skill-hub/submissions/{submission_id}/scan",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_scanning.py"
+  },
+  {
+   "method": "POST",
+   "path": "/skill-hub/submissions/{submission_id}/scan",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_scanning.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/agent-skills/index.json",
+   "defined_in": "litellm/proxy/discovery_endpoints/agent_skills_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/skills/index.json",
+   "defined_in": "litellm/proxy/discovery_endpoints/agent_skills_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills/{skill_id}/archive",
+   "defined_in": "litellm/proxy/discovery_endpoints/agent_skills_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{name}/downloads/export",
+   "defined_in": "litellm/proxy/discovery_endpoints/skill_download_export.py"
+  },
+  {
+   "method": "POST",
+   "path": "/telemetry/ui_events",
+   "defined_in": "litellm/proxy/telemetry/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/telemetry/reports",
+   "defined_in": "litellm/proxy/telemetry/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/telemetry/settings",
+   "defined_in": "litellm/proxy/telemetry/endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/telemetry/settings",
+   "defined_in": "litellm/proxy/telemetry/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/telemetry/ui_events/enabled",
+   "defined_in": "litellm/proxy/telemetry/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/deployment_warnings",
+   "defined_in": "litellm/proxy/health_endpoints/deployment_warning_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/health/deployment_warnings/{warning_id}",
+   "defined_in": "litellm/proxy/health_endpoints/deployment_warning_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/test",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/services",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/history",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/latest",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/shared-status",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/license",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/settings",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/active/callbacks",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/readiness",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/readiness/details",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/backlog",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/drain",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/liveliness",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/health/liveness",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/health/test_connection",
+   "defined_in": "litellm/proxy/health_endpoints/_health_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vector_stores/{vector_store_id:path}/search",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_stores/{vector_store_id:path}/search",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vector_stores",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_stores",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vector_stores/{vector_store_id}",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/vector_stores/{vector_store_id}",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vector_stores",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/vector_stores",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vector_stores/{vector_store_id}",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_stores/{vector_store_id}",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/vector_stores/{vector_store_id}",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/vector_stores/{vector_store_id}",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/indexes",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/indexes",
+   "defined_in": "litellm/proxy/vector_store_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_store/new",
+   "defined_in": "litellm/proxy/vector_store_endpoints/management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/vector_store/list",
+   "defined_in": "litellm/proxy/vector_store_endpoints/management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vector_store/list",
+   "defined_in": "litellm/proxy/vector_store_endpoints/management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_store/delete",
+   "defined_in": "litellm/proxy/vector_store_endpoints/management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_store/info",
+   "defined_in": "litellm/proxy/vector_store_endpoints/management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_store/update",
+   "defined_in": "litellm/proxy/vector_store_endpoints/management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/rerank",
+   "defined_in": "litellm/proxy/rerank_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/rerank",
+   "defined_in": "litellm/proxy/rerank_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/rerank",
+   "defined_in": "litellm/proxy/rerank_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/global/activity/cache_hits",
+   "defined_in": "litellm/proxy/analytics_endpoints/analytics_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/allowed_ips",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/add/allowed_ip",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/delete/allowed_ip",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/internal_user_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/default_team_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/internal_user_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/default_team_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/sso_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/sso_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/ui_theme_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/ui_theme_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/mcp_semantic_filter_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/mcp_semantic_filter_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/websearch_interception_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/websearch_interception_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/mcp_tool_search_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/mcp_tool_search_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/background_chat_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/background_chat_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/ui_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/ui_settings",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/upload/logo",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/upload/ui_theme_asset",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/proxy_setting_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/latest_release_info",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/latest_release_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/user_banner",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/user_banner_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/update/user_banner",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/user_banner_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/get/reference_exchange_rates",
+   "defined_in": "litellm/proxy/ui_crud_endpoints/reference_rates_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/search/{search_tool_name}",
+   "defined_in": "litellm/proxy/search_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/search/{search_tool_name}",
+   "defined_in": "litellm/proxy/search_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/search",
+   "defined_in": "litellm/proxy/search_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/search",
+   "defined_in": "litellm/proxy/search_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/search/tools",
+   "defined_in": "litellm/proxy/search_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/search/tools",
+   "defined_in": "litellm/proxy/search_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/search_tools/list",
+   "defined_in": "litellm/proxy/search_endpoints/search_tool_management.py"
+  },
+  {
+   "method": "POST",
+   "path": "/search_tools",
+   "defined_in": "litellm/proxy/search_endpoints/search_tool_management.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/search_tools/{search_tool_id}",
+   "defined_in": "litellm/proxy/search_endpoints/search_tool_management.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/search_tools/{search_tool_id}",
+   "defined_in": "litellm/proxy/search_endpoints/search_tool_management.py"
+  },
+  {
+   "method": "GET",
+   "path": "/search_tools/{search_tool_id}",
+   "defined_in": "litellm/proxy/search_endpoints/search_tool_management.py"
+  },
+  {
+   "method": "POST",
+   "path": "/search_tools/test_connection",
+   "defined_in": "litellm/proxy/search_endpoints/search_tool_management.py"
+  },
+  {
+   "method": "GET",
+   "path": "/search_tools/ui/available_providers",
+   "defined_in": "litellm/proxy/search_endpoints/search_tool_management.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/messages",
+   "defined_in": "litellm/proxy/anthropic_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/messages/count_tokens",
+   "defined_in": "litellm/proxy/anthropic_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/event_logging/batch",
+   "defined_in": "litellm/proxy/anthropic_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/skills",
+   "defined_in": "litellm/proxy/anthropic_endpoints/skills_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills",
+   "defined_in": "litellm/proxy/anthropic_endpoints/skills_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/skills/{skill_id}",
+   "defined_in": "litellm/proxy/anthropic_endpoints/skills_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/skills/{skill_id}",
+   "defined_in": "litellm/proxy/anthropic_endpoints/skills_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/oauth/device_authorization",
+   "defined_in": "litellm/proxy/anthropic_endpoints/gateway_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/oauth/token",
+   "defined_in": "litellm/proxy/anthropic_endpoints/gateway_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/oauth/revoke",
+   "defined_in": "litellm/proxy/anthropic_endpoints/gateway_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/managed/settings",
+   "defined_in": "litellm/proxy/anthropic_endpoints/gateway_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/metrics",
+   "defined_in": "litellm/proxy/anthropic_endpoints/gateway_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/logs",
+   "defined_in": "litellm/proxy/anthropic_endpoints/gateway_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/traces",
+   "defined_in": "litellm/proxy/anthropic_endpoints/gateway_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/claude-code/plugins/upload",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "GET",
+   "path": "/claude-code/plugins/{plugin_name}/archive/{digest}.zip",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "GET",
+   "path": "/claude-code/plugins/{plugin_name}/downloads",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "GET",
+   "path": "/claude-code/marketplace.json",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "POST",
+   "path": "/claude-code/plugins",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "GET",
+   "path": "/claude-code/plugins",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "GET",
+   "path": "/claude-code/plugins/{plugin_name}",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/claude-code/plugins/{plugin_name}",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "POST",
+   "path": "/claude-code/plugins/{plugin_name}/enable",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "POST",
+   "path": "/claude-code/plugins/{plugin_name}/disable",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/claude-code/plugins/{plugin_name}",
+   "defined_in": "litellm/proxy/anthropic_endpoints/claude_code_endpoints/claude_code_marketplace.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vector_stores/{vector_store_id}/files",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_stores/{vector_store_id}/files",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vector_stores/{vector_store_id}/files",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/vector_stores/{vector_store_id}/files",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vector_stores/{vector_store_id}/files/{file_id}",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/vector_stores/{vector_store_id}/files/{file_id}",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/vector_stores/{vector_store_id}/files/{file_id}/content",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/vector_stores/{vector_store_id}/files/{file_id}/content",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/vector_stores/{vector_store_id}/files/{file_id}",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/vector_stores/{vector_store_id}/files/{file_id}",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/vector_stores/{vector_store_id}/files/{file_id}",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/vector_stores/{vector_store_id}/files/{file_id}",
+   "defined_in": "litellm/proxy/vector_store_files_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/alerting/model-deprecations/state",
+   "defined_in": "litellm/proxy/alerting_endpoints/model_deprecation_alerts.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/alerting/model-deprecations/state",
+   "defined_in": "litellm/proxy/alerting_endpoints/model_deprecation_alerts.py"
+  },
+  {
+   "method": "GET",
+   "path": "/alerting/model-deprecations/tags",
+   "defined_in": "litellm/proxy/alerting_endpoints/model_deprecation_alerts.py"
+  },
+  {
+   "method": "GET",
+   "path": "/alerts",
+   "defined_in": "litellm/proxy/alerting_endpoints/alerts.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/alerts",
+   "defined_in": "litellm/proxy/alerting_endpoints/alerts.py"
+  },
+  {
+   "method": "GET",
+   "path": "/alerts/monitoring",
+   "defined_in": "litellm/proxy/alerting_endpoints/alerts.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/alerts/monitoring",
+   "defined_in": "litellm/proxy/alerting_endpoints/alerts.py"
+  },
+  {
+   "method": "GET",
+   "path": "/alerts/{alert_id}",
+   "defined_in": "litellm/proxy/alerting_endpoints/alerts.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/alerts/{alert_id}",
+   "defined_in": "litellm/proxy/alerting_endpoints/alerts.py"
+  },
+  {
+   "method": "GET",
+   "path": "/debug/asyncio-tasks",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "GET",
+   "path": "/memory-usage",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "GET",
+   "path": "/memory-usage-in-mem-cache",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "GET",
+   "path": "/memory-usage-in-mem-cache-items",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "GET",
+   "path": "/debug/memory/summary",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "GET",
+   "path": "/debug/memory/details",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "POST",
+   "path": "/debug/memory/gc/configure",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "GET",
+   "path": "/debug/report",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "GET",
+   "path": "/otel-spans",
+   "defined_in": "litellm/proxy/common_utils/debug_utils.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/ocr",
+   "defined_in": "litellm/proxy/ocr_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/ocr",
+   "defined_in": "litellm/proxy/ocr_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/realtime/client_secrets",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/realtime/client_secrets",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/realtime/client_secrets",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/realtime/translations/client_secrets",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/realtime/translations/client_secrets",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/realtime/calls",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/realtime/calls",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/realtime/calls",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/realtime/translations/calls",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/realtime/translations/calls",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/realtime/transcription_sessions",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/realtime/transcription_sessions",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/realtime/transcription_sessions",
+   "defined_in": "litellm/proxy/realtime_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/live/sessions",
+   "defined_in": "litellm/proxy/realtime_endpoints/live_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/live/sessions",
+   "defined_in": "litellm/proxy/realtime_endpoints/live_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/v1/live/sessions",
+   "defined_in": "litellm/proxy/realtime_endpoints/live_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/images/generations",
+   "defined_in": "litellm/proxy/image_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/images/generations",
+   "defined_in": "litellm/proxy/image_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/deployments/{model:path}/images/generations",
+   "defined_in": "litellm/proxy/image_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/images/edits",
+   "defined_in": "litellm/proxy/image_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/images/edits",
+   "defined_in": "litellm/proxy/image_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/openai/deployments/{model:path}/images/edits",
+   "defined_in": "litellm/proxy/image_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/memory",
+   "defined_in": "litellm/proxy/memory/memory_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory",
+   "defined_in": "litellm/proxy/memory/memory_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/memory/{key:path}",
+   "defined_in": "litellm/proxy/memory/memory_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/memory/{key:path}",
+   "defined_in": "litellm/proxy/memory/memory_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/memory/{key:path}",
+   "defined_in": "litellm/proxy/memory/memory_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/agents",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/agents/identity/providers",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/agents/identity/providers/okta",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/agents/{agent_id}/identity",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/agents",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/agents/{agent_id}",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/agents/{agent_id}",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v1/agents/{agent_id}",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/agents/{agent_id}",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/agents/{agent_id}/kill_switch",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/agents/{agent_id}/make_public",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/agents/make_public",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/agent/daily/activity",
+   "defined_in": "litellm/proxy/agent_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/a2a/{agent_id}/.well-known/agent-card.json",
+   "defined_in": "litellm/proxy/agent_endpoints/a2a_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/a2a/{agent_id}/.well-known/agent.json",
+   "defined_in": "litellm/proxy/agent_endpoints/a2a_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/a2a/{agent_id}/message/stream",
+   "defined_in": "litellm/proxy/agent_endpoints/a2a_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/a2a/{agent_id}/message/stream",
+   "defined_in": "litellm/proxy/agent_endpoints/a2a_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/evals",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/evals",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/evals/{eval_id}",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/evals/{eval_id}",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/evals/{eval_id}",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/evals/{eval_id}/cancel",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/evals/{eval_id}/runs",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/evals/{eval_id}/runs",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/evals/{eval_id}/runs/{run_id}",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/evals/{eval_id}/runs/{run_id}",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/evals/{eval_id}/runs/{run_id}",
+   "defined_in": "litellm/proxy/openai_evals_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model-insights",
+   "defined_in": "litellm/proxy/management_endpoints/model_insights_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model-insights/tasks",
+   "defined_in": "litellm/proxy/management_endpoints/model_insights_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/access_group/new",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/access_group/list",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/access_group/{access_group:path}/info",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/access_group/{access_group:path}/update",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/access_group/{access_group:path}/delete",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/access_group/{access_group:path}/budget",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/access_group/{access_group:path}/budget",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/access_group/{access_group:path}/budget",
+   "defined_in": "litellm/proxy/management_endpoints/model_access_group_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/fallback",
+   "defined_in": "litellm/proxy/management_endpoints/fallback_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/fallback/{model}",
+   "defined_in": "litellm/proxy/management_endpoints/fallback_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/fallback/{model}",
+   "defined_in": "litellm/proxy/management_endpoints/fallback_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/sso/cli/start",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "POST",
+   "path": "/sso/cli/complete/{login_id}",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/key/generate",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/callback",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/saml/login",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/saml/metadata",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "POST",
+   "path": "/sso/saml/callback",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/cli/poll/{key_id}",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/get/ui_settings",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/readiness",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/debug/login",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sso/debug/callback",
+   "defined_in": "litellm/proxy/management_endpoints/ui_sso.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/access_group",
+   "defined_in": "litellm/proxy/management_endpoints/access_group_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/access_group",
+   "defined_in": "litellm/proxy/management_endpoints/access_group_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/access_group/{access_group_id}",
+   "defined_in": "litellm/proxy/management_endpoints/access_group_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/access_group/{access_group_id}",
+   "defined_in": "litellm/proxy/management_endpoints/access_group_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/access_group/{access_group_id}",
+   "defined_in": "litellm/proxy/management_endpoints/access_group_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/roi-calculator/settings",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/roi-calculator/settings",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/roi-calculator/repositories",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/roi-calculator/sync",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/roi-calculator/sync",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/roi-calculator/sync",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/roi-calculator/report",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/roi-calculator/identity-map",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/roi-calculator/connections/test",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/roi-calculator/setup/reset",
+   "defined_in": "litellm/proxy/management_endpoints/roi_calculator_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/compliance/eu-ai-act",
+   "defined_in": "litellm/proxy/management_endpoints/compliance_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/compliance/gdpr",
+   "defined_in": "litellm/proxy/management_endpoints/compliance_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/new",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/update",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/team/{team_id}",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/member_add",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/member_delete",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/member_update",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/{team_id}/member/{user_id}/reset_spend",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/{team_id}/member/{user_id}/reset_budget",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/bulk_member_add",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/delete",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/info",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/{team_id}/members/me",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/block",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/unblock",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/metadata_schema",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/available",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/team/list",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/list",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/filter/ui",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/model/add",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/model/delete",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/permissions_list",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/permissions_update",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/permissions_bulk_update",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/spend/by_user",
+   "defined_in": "litellm/proxy/management_endpoints/team_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/settings",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/report",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/identities",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/identities",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sync",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/sync",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/sync",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/repositories",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/apps",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/oauth/{provider}/start",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/oauth/{provider}/callback",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/oauth/github/installed",
+   "defined_in": "litellm/proxy/management_endpoints/roi_observed_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/cost_optimization/prompt_caching/requests",
+   "defined_in": "litellm/proxy/management_endpoints/prompt_caching_requests.py"
+  },
+  {
+   "method": "POST",
+   "path": "/user/password/change",
+   "defined_in": "litellm/proxy/management_endpoints/password_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/cost_discount_config",
+   "defined_in": "litellm/proxy/management_endpoints/cost_tracking_settings.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/config/cost_discount_config",
+   "defined_in": "litellm/proxy/management_endpoints/cost_tracking_settings.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/cost_margin_config",
+   "defined_in": "litellm/proxy/management_endpoints/cost_tracking_settings.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/config/cost_margin_config",
+   "defined_in": "litellm/proxy/management_endpoints/cost_tracking_settings.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config/block_requests_for_models_without_pricing",
+   "defined_in": "litellm/proxy/management_endpoints/cost_tracking_settings.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/config/block_requests_for_models_without_pricing",
+   "defined_in": "litellm/proxy/management_endpoints/cost_tracking_settings.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cost/estimate",
+   "defined_in": "litellm/proxy/management_endpoints/cost_tracking_settings.py"
+  },
+  {
+   "method": "GET",
+   "path": "/coordination_redis/settings",
+   "defined_in": "litellm/proxy/management_endpoints/coordination_redis_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/coordination_redis/settings",
+   "defined_in": "litellm/proxy/management_endpoints/coordination_redis_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/coordination_redis/settings/test",
+   "defined_in": "litellm/proxy/management_endpoints/coordination_redis_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/usage",
+   "defined_in": "litellm/proxy/management_endpoints/subscription_accounts.py"
+  },
+  {
+   "method": "POST",
+   "path": "/new",
+   "defined_in": "litellm/proxy/management_endpoints/subscription_accounts.py"
+  },
+  {
+   "method": "POST",
+   "path": "/update",
+   "defined_in": "litellm/proxy/management_endpoints/subscription_accounts.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/workflows/runs",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/workflows/runs",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/workflows/runs/{run_id}",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v1/workflows/runs/{run_id}",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/workflows/runs/{run_id}/events",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/workflows/runs/{run_id}/events",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/workflows/runs/{run_id}/messages",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/workflows/runs/{run_id}/messages",
+   "defined_in": "litellm/proxy/management_endpoints/workflow_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/end_user/block",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer/block",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/end_user/unblock",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer/unblock",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/end_user/new",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer/new",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer/info",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/end_user/info",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer/update",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/end_user/update",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer/delete",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/end_user/delete",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer/list",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/end_user/list",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/end_user/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/customer_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/budget/new",
+   "defined_in": "litellm/proxy/management_endpoints/budget_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/budget/update",
+   "defined_in": "litellm/proxy/management_endpoints/budget_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/budget/info",
+   "defined_in": "litellm/proxy/management_endpoints/budget_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/budget/settings",
+   "defined_in": "litellm/proxy/management_endpoints/budget_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/budget/list",
+   "defined_in": "litellm/proxy/management_endpoints/budget_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/budget/delete",
+   "defined_in": "litellm/proxy/management_endpoints/budget_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/generate",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/service-account/generate",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/key/fleet/list",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/key/fleet/info",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/fleet/delete",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/update",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/bulk_update",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/key/bulk_generate",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/key/bulk_update",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/delete",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v2/key/info",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/key/info",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/credentials/migrate-encryption",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/credentials/migrate-encryption/check",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/{key:path}/regenerate",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/regenerate",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/{key:path}/reset_spend",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/key/list",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/key/aliases",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/block",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/unblock",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/key/health",
+   "defined_in": "litellm/proxy/management_endpoints/key_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/auto_router/validate_complexity_router_config",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/auto_router/availability",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/auto_router/test_routing",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/auto_router/benchmarks",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/auto_router/session",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/auto_router/shadow_eval/start",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/auto_router/shadow_eval/rubric/start",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/auto_router/shadow_eval/{job_id}/rubric_results",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/auto_router/shadow_eval",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/auto_router/shadow_eval/{job_id}",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/auto_router/shadow_eval/{job_id}/stop",
+   "defined_in": "litellm/proxy/management_endpoints/auto_router_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config_overrides/hashicorp_vault",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config_overrides/hashicorp_vault",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/config_overrides/hashicorp_vault",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config_overrides/hashicorp_vault/test_connection",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config_overrides/cyberark",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/config_overrides/cyberark",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/config_overrides/cyberark",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/config_overrides/cyberark/test_connection",
+   "defined_in": "litellm/proxy/management_endpoints/config_override_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/jwt/key/mapping/new",
+   "defined_in": "litellm/proxy/management_endpoints/jwt_key_mapping_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/jwt/key/mapping/update",
+   "defined_in": "litellm/proxy/management_endpoints/jwt_key_mapping_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/jwt/key/mapping/delete",
+   "defined_in": "litellm/proxy/management_endpoints/jwt_key_mapping_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/jwt/key/mapping/list",
+   "defined_in": "litellm/proxy/management_endpoints/jwt_key_mapping_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/jwt/key/mapping/info",
+   "defined_in": "litellm/proxy/management_endpoints/jwt_key_mapping_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/gateway/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/gateway_request_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/session/logout",
+   "defined_in": "litellm/proxy/management_endpoints/session_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/callbacks/list",
+   "defined_in": "litellm/proxy/management_endpoints/callback_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/callbacks/configs",
+   "defined_in": "litellm/proxy/management_endpoints/callback_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cost/predict-cache",
+   "defined_in": "litellm/proxy/management_endpoints/prompt_cache_prediction.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/distinct",
+   "defined_in": "litellm/proxy/management_endpoints/user_agent_analytics_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/dau",
+   "defined_in": "litellm/proxy/management_endpoints/user_agent_analytics_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/wau",
+   "defined_in": "litellm/proxy/management_endpoints/user_agent_analytics_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/mau",
+   "defined_in": "litellm/proxy/management_endpoints/user_agent_analytics_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/summary",
+   "defined_in": "litellm/proxy/management_endpoints/user_agent_analytics_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/user-agent/per-user-analytics",
+   "defined_in": "litellm/proxy/management_endpoints/user_agent_analytics_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/gateway/errors/activity",
+   "defined_in": "litellm/proxy/management_endpoints/request_error_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/tag/new",
+   "defined_in": "litellm/proxy/management_endpoints/tag_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/tag/update",
+   "defined_in": "litellm/proxy/management_endpoints/tag_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/tag/info",
+   "defined_in": "litellm/proxy/management_endpoints/tag_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/list",
+   "defined_in": "litellm/proxy/management_endpoints/tag_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/tag/delete",
+   "defined_in": "litellm/proxy/management_endpoints/tag_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tag/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/tag_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/user/new",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user/available_roles",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user/info",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v2/user/info",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/user/update",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/user/bulk_update",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user/list",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/user/delete",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user/filter/ui",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/internal_user_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/cache/settings",
+   "defined_in": "litellm/proxy/management_endpoints/cache_settings_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cache/settings/test",
+   "defined_in": "litellm/proxy/management_endpoints/cache_settings_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/cache/settings",
+   "defined_in": "litellm/proxy/management_endpoints/cache_settings_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/{team_id:path}/callback",
+   "defined_in": "litellm/proxy/management_endpoints/team_callback_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/team/{team_id:path}/callback/{callback_name}",
+   "defined_in": "litellm/proxy/management_endpoints/team_callback_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/team/{team_id}/disable_logging",
+   "defined_in": "litellm/proxy/management_endpoints/team_callback_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/team/{team_id:path}/callback",
+   "defined_in": "litellm/proxy/management_endpoints/team_callback_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tool/policy/options",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tool/list",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tool/spend",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tool/{tool_name:path}/detail",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tool/{tool_name:path}/logs",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/tool/{tool_name:path}",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/tool/policy",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/tool/{tool_name:path}/overrides",
+   "defined_in": "litellm/proxy/management_endpoints/tool_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/organization/new",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/organization/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/organization/update",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/v2/organization/{organization_id}",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/organization/delete",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/organization/list",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/organization/info",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/organization/info",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/organization/member_add",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/organization/member_update",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/organization/member_delete",
+   "defined_in": "litellm/proxy/management_endpoints/organization_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/model/{model_id}/kubernetes_pods",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model/{model_id}/fleet/compare",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/model/{model_id}/update",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model/block",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model/unblock",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model/delete",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model/new",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model/update",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model_group/make_public",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/model_hub/update_useful_links",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/auto_router/classifier/default_prompt",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/auto_router/classifier/default_prompt",
+   "defined_in": "litellm/proxy/management_endpoints/model_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/router/settings",
+   "defined_in": "litellm/proxy/management_endpoints/router_settings_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/router/fields",
+   "defined_in": "litellm/proxy/management_endpoints/router_settings_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/tools",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/access_groups",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/network/client-ip",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/registry.json",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server/health",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/register",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/sessions",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/sessions",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server/submissions",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/{server_id}/pin",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/server/{server_id}/pin",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/server/{server_id}/approve",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/server/{server_id}/reject",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server/{server_id}",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/import",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/oauth/session",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server/oauth/{server_id}/authorize",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/oauth/{server_id}/token",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/oauth/{server_id}/register",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/server/{server_id}",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/{server_id}/user-credential",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/server/{server_id}/user-credential",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/{server_id}/oauth-user-credential",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/server/{server_id}/oauth-user-credential",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server/{server_id}/oauth-user-credential/status",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user-credentials",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server/{server_id}/user-credentials",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/server/{server_id}/user-env-vars",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/server/{server_id}/user-env-vars",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/server/{server_id}/user-env-vars",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/user-env-vars/status",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/server",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/make_public",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/discover",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/openapi-registry",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/toolset",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/toolset",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/toolset/{toolset_id}",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/toolset",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/toolset/{toolset_id}",
+   "defined_in": "litellm/proxy/management_endpoints/mcp_management_endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/utils/test_policies_and_guardrails",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policy/validate",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policy/list",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policy/info/{policy_name}",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policy/test",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/policy/templates",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policy/templates/enrich",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policy/templates/enrich/stream",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policy/templates/suggest",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "POST",
+   "path": "/policy/templates/test",
+   "defined_in": "litellm/proxy/management_endpoints/policy_endpoints/endpoints.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_organizations/daily/activity/aggregated",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customer_usage.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_organizations/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customer_usage.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_teams/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customer_usage.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_members/daily/activity",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customer_usage.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{request_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customer_budget_increase_requests.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{request_id}/approve",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customer_budget_increase_requests.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{request_id}/reject",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customer_budget_increase_requests.py"
+  },
+  {
+   "method": "GET",
+   "path": "/budgets",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/budgets.py"
+  },
+  {
+   "method": "GET",
+   "path": "/teams/{team_id}/members",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/teams.py"
+  },
+  {
+   "method": "POST",
+   "path": "/teams/{team_id}/members/bulk_delete",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/teams.py"
+  },
+  {
+   "method": "POST",
+   "path": "/teams/{team_id}/members/bulk_update",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/teams.py"
+  },
+  {
+   "method": "GET",
+   "path": "/definition",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/definition",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "GET",
+   "path": "/resources",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "GET",
+   "path": "/resources/{resource_type}/{resource_id}/models",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{app_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/{app_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{app_id}/customer_organizations/{customer_org_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{app_id}/customer_organizations/{customer_org_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{app_id}/customer_members/{customer_member_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{app_id}/customer_members/{customer_member_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/apps.py"
+  },
+  {
+   "method": "POST",
+   "path": "/users/bulk",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/users.py"
+  },
+  {
+   "method": "POST",
+   "path": "/users/bulk_delete",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/users.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_organization_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customer_organization_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/app_customer_organization_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/app_customer_organization_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/app_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/app_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/app_group_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/app_group_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/app_customer_member_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/app_customer_member_budget_groups",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_portal/limits",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer_organizations",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer_organizations/upsert",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_organizations/{customer_org_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customer_organizations/{customer_org_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/customer_organizations/{customer_org_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_organizations",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer_teams",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_teams/{customer_team_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customer_teams/{customer_team_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/customer_teams/{customer_team_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_teams",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer_members",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer_members/upsert",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_members/{customer_member_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customer_members/{customer_member_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/customer_members/{customer_member_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/customer_members",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "POST",
+   "path": "/customer_organizations/{customer_org_id}/default_budgets",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customer_organizations/{customer_org_id}/default_budgets",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/customer_organizations/{customer_org_id}/default_budgets/{budget_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/customer_organizations/{customer_org_id}/default_budgets/{budget_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/customers.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{app_group_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/app_groups.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/{app_group_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/app_groups.py"
+  },
+  {
+   "method": "GET",
+   "path": "/{app_group_id}/customer_organizations",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/app_groups.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/{app_group_id}/customer_organizations/{customer_org_id}",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/app_groups.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend_logs/end_users",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/spend_logs.py"
+  },
+  {
+   "method": "GET",
+   "path": "/spend_logs/users",
+   "defined_in": "litellm/proxy/management_endpoints/management_v1/spend_logs.py"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "model_info_admin_only",
+  "upstream_tests": ["tests/proxy_server/test_model_info.py"],
+  "steps": [
+    {"method": "GET", "path": "/model/info", "auth": "master", "expect": {"status": 200, "types": {"0.model_name": "string"}}},
+    {"method": "GET", "path": "/model/info", "auth": "none", "expect": {"status": 401}}
+  ]
+}

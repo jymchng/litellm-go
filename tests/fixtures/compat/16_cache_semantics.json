@@ -1,0 +1,9 @@
+{
+  "name": "response_cache_hit",
+  "upstream_tests": ["tests/caching/test_caching.py::test_chat_completion_cached_response"],
+  "cache_enabled": true,
+  "steps": [
+    {"method": "POST", "path": "/v1/chat/completions", "auth": "master", "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "cache me"}]}, "expect": {"status": 200}},
+    {"method": "POST", "path": "/v1/chat/completions", "auth": "master", "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "cache me"}]}, "expect": {"status": 200, "starts_with": {"id": "chatcmpl-cache"}}}
+  ]
+}

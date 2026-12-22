@@ -1,0 +1,298 @@
+{
+ "summary": {
+  "total": 58,
+  "PASSED": 58
+ },
+ "tests": [
+  {
+   "package": "litellm-go/internal/providers",
+   "test": "TestParseModelString",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/internal/providers",
+   "test": "TestAnthropicTransform",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/internal/providers",
+   "test": "TestMapStopReason",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/internal/providers",
+   "test": "TestReadSSE",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/internal/providers",
+   "test": "TestGeminiFinishReason",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/internal/providers",
+   "test": "TestBuildChatPayload",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestKeyGenerateAndUse",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestKeyUpdateDeleteLifecycle",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestKeyBlockUnblock",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestBudgetExceeded429",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestKeyRPMLimit",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestTeamLifecycle",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestTeamUpdateAddsMember",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestUserNewGeneratesKey",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestOrganizationLifecycle",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestGlobalSpendAggregates",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestChatCompletionNonStream",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestChatCompletionExtraParamsPassThrough",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestUnknownModel404",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestAuthRequired",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestEmbeddings",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestModelsEndpoints",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestFailoverOnRateLimit",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestSpendLogsAfterRequest",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestSpendLogsNonAdminSelfOnly",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestHealthEndpoints",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestMetricsEndpoint",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestCacheHit",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestGuardrailKeywordBlock",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestProviderRateLimitPassthrough",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestChatCompletionStream",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestChatCompletionStreamWithUsage",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/integration",
+   "test": "TestStreamClientDisconnectCancellation",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestAuthMasterKey",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestAuthInvalidKey",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestAuthVirtualKeyLifecycle",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestBudgetCheck",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestConfigLoadEnvExpansion",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestConfigValidation",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestCostForUsage",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestMaxContext",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestCustomPricingLoad",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestErrorStatuses",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestBudgetExceededMessage",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestRetryability",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestParseBudgetDuration",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestRouterRoundRobin",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestRouterUnknownModel",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestRouterCooldownOnRateLimit",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestRouterFallbacks",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestLeastBusy",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestWeightedDistribution",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestMemoryCacheTTL",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestDualCache",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestCacheKeyStability",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestMemoryLimiterFixedWindow",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/unit",
+   "test": "TestRedisLimiterWithFake",
+   "status": "PASSED"
+  },
+  {
+   "package": "litellm-go/tests/compat",
+   "test": "TestCompatibilityHarness",
+   "status": "PASSED"
+  }
+ ]
+}

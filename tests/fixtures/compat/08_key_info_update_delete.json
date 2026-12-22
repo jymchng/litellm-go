@@ -1,0 +1,31 @@
+{
+  "name": "key_info_update_delete_lifecycle",
+  "upstream_tests": ["tests/proxy_server/test_key_update.py", "tests/proxy_server/test_key_delete.py", "tests/proxy_server/test_key_info.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/key/generate", "auth": "master",
+      "body": {"key_alias": "lifecycle"},
+      "expect": {"status": 200},
+      "capture": {"k": "key"}
+    },
+    {
+      "method": "POST", "path": "/key/update", "auth": "master",
+      "body": {"key": "{{k}}", "max_budget": 42.0, "key_alias": "renamed"},
+      "expect": {"status": 200, "paths": {"updated_key.max_budget": 42, "updated_key.key_alias": "renamed"}}
+    },
+    {
+      "method": "GET", "path": "/key/info?key={{k}}", "auth": "master",
+      "expect": {"status": 200, "paths": {"info.key_alias": "renamed"}}
+    },
+    {
+      "method": "POST", "path": "/key/delete", "auth": "master",
+      "body": {"keys": ["{{k}}"]},
+      "expect": {"status": 200, "types": {"deleted_keys": "array"}}
+    },
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "{{k}}",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "x"}]},
+      "expect": {"status": 401}
+    }
+  ]
+}

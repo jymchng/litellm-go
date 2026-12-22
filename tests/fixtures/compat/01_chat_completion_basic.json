@@ -1,0 +1,16 @@
+{
+  "name": "chat_completion_basic",
+  "upstream_tests": ["tests/local_testing/test_chat_completion.py::test_chat_completion_openai", "tests/local_testing/test_completion.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "master",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "Say hello"}]},
+      "expect": {
+        "status": 200,
+        "fields": {"object": "chat.completion", "model": "gpt-4o"},
+        "paths": {"choices.0.message.role": "assistant", "choices.0.finish_reason": "stop", "choices.0.message.content": "Hello from fake provider!"},
+        "types": {"id": "string", "created": "number", "usage.prompt_tokens": "number", "usage.completion_tokens": "number", "usage.total_tokens": "number"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "models_list",
+  "upstream_tests": ["tests/proxy_server/test_proxy_server.py::test_model_list", "tests/local_testing/test_get_models.py"],
+  "steps": [
+    {
+      "method": "GET", "path": "/v1/models", "auth": "master",
+      "expect": {"status": 200, "fields": {"object": "list"}, "paths": {"data.0.id": "gpt-4o"}, "types": {"data": "array"}}
+    },
+    {
+      "method": "GET", "path": "/v1/models/gpt-4o", "auth": "master",
+      "expect": {"status": 200, "paths": {"id": "gpt-4o", "object": "model"}}
+    }
+  ]
+}

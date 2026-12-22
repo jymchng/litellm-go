@@ -1,0 +1,153 @@
+{
+  "generated_at_unix": 1797896437,
+  "go_implementation": "litellm-go",
+  "results": [
+    {
+      "name": "chat_completion_basic",
+      "upstream_tests": [
+        "tests/local_testing/test_chat_completion.py::test_chat_completion_openai",
+        "tests/local_testing/test_completion.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "chat_completion_stream_framing",
+      "upstream_tests": [
+        "tests/local_testing/test_streaming.py::test_streaming",
+        "tests/test_litellm_rust/chat_completions/test_streaming.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "embeddings",
+      "upstream_tests": [
+        "tests/local_testing/test_embedding.py::test_openai_embedding"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "models_list",
+      "upstream_tests": [
+        "tests/proxy_server/test_proxy_server.py::test_model_list",
+        "tests/local_testing/test_get_models.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "unknown_model_404",
+      "upstream_tests": [
+        "tests/router_tests/test_router.py::test_router_with_bad_model",
+        "tests/proxy_server/test_proxy_exception_tests.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "auth_missing_and_invalid_key_401",
+      "upstream_tests": [
+        "tests/proxy_server/test_proxy_server.py::test_invalid_auth",
+        "tests/proxy_server/test_auth.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "key_generate_response_contract",
+      "upstream_tests": [
+        "tests/proxy_server/test_key_generate.py::test_generate_key",
+        "tests/proxy_server/test_key_generate_permissions.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "key_info_update_delete_lifecycle",
+      "upstream_tests": [
+        "tests/proxy_server/test_key_update.py",
+        "tests/proxy_server/test_key_delete.py",
+        "tests/proxy_server/test_key_info.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "team_management",
+      "upstream_tests": [
+        "tests/proxy_server/test_team_management.py::test_team_new",
+        "tests/proxy_server/test_team_update.py",
+        "tests/proxy_server/test_team_delete.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "user_new_returns_key",
+      "upstream_tests": [
+        "tests/proxy_server/test_user.py",
+        "tests/proxy_server/test_user_update.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "budget_exceeded_429",
+      "upstream_tests": [
+        "tests/proxy_server/test_budget.py",
+        "tests/proxy_server/test_max_budget_exceeded_error.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "key_rpm_rate_limit_429",
+      "upstream_tests": [
+        "tests/proxy_server/test_parallel_request_limiter.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "health_liveliness_readiness",
+      "upstream_tests": [
+        "tests/integration/configuration/test_basic_proxy_startup.py",
+        "tests/proxy_server/test_proxy_server.py::test_health"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "spend_logs_after_completion",
+      "upstream_tests": [
+        "tests/proxy_server/test_spend_logs.py",
+        "tests/proxy_server/test_global_spend.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "organization_lifecycle",
+      "upstream_tests": [
+        "tests/proxy_server/test_org_endpoints.py",
+        "tests/proxy_server/test_organization_workflows.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "response_cache_hit",
+      "upstream_tests": [
+        "tests/caching/test_caching.py::test_chat_completion_cached_response"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "openai_error_envelope_shape",
+      "upstream_tests": [
+        "tests/local_testing/test_exceptions.py",
+        "tests/proxy_server/test_proxy_exception_tests.py"
+      ],
+      "status": "PASSED"
+    },
+    {
+      "name": "model_info_admin_only",
+      "upstream_tests": [
+        "tests/proxy_server/test_model_info.py"
+      ],
+      "status": "PASSED"
+    }
+  ],
+  "summary": {
+    "failed": 0,
+    "passed": 18,
+    "total": 18
+  }
+}

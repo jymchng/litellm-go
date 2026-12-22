@@ -1,0 +1,50 @@
+# Minimal Kubernetes deployment for litellm-go.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: litellm-go
+  labels: { app: litellm-go }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: litellm-go }
+  template:
+    metadata:
+      labels: { app: litellm-go }
+    spec:
+      containers:
+        - name: proxy
+          image: litellm-go:latest
+          ports: [{ containerPort: 4000 }]
+          env:
+            - name: CONFIG_FILE_PATH
+              value: /etc/litellm/config.prod.yaml
+            - name: LITELLM_MASTER_KEY
+              valueFrom:
+                secretKeyRef: { name: litellm-go-secrets, key: master-key }
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: litellm-go-secrets, key: database-url }
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+          readinessProbe:
+            httpGet: { path: /health/readiness, port: 4000 }
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health/liveliness, port: 4000 }
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 250m, memory: 128Mi }
+            limits: { cpu: "2", memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: litellm-go
+spec:
+  selector: { app: litellm-go }
+  ports:
+    - port: 4000
+      targetPort: 4000

@@ -1,0 +1,21 @@
+{
+  "name": "user_new_returns_key",
+  "upstream_tests": ["tests/proxy_server/test_user.py", "tests/proxy_server/test_user_update.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/user/new", "auth": "master",
+      "body": {"user_email": "dev@example.com", "user_role": "internal_user", "max_budget": 25.0},
+      "expect": {"status": 200, "paths": {"user_role": "internal_user"}, "types": {"user_id": "string", "key": "string"}},
+      "capture": {"uid": "user_id", "ukey": "key"}
+    },
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "{{ukey}}",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "user key works"}]},
+      "expect": {"status": 200}
+    },
+    {
+      "method": "GET", "path": "/user/info?user_id={{uid}}", "auth": "master",
+      "expect": {"status": 200, "paths": {"user_info.user_role": "internal_user"}, "types": {"keys": "array"}}
+    }
+  ]
+}

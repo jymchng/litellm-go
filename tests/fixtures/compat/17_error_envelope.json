@@ -1,0 +1,7 @@
+{
+  "name": "openai_error_envelope_shape",
+  "upstream_tests": ["tests/local_testing/test_exceptions.py", "tests/proxy_server/test_proxy_exception_tests.py"],
+  "steps": [
+    {"method": "POST", "path": "/v1/chat/completions", "auth": "master", "body": {"model": "gpt-4o", "messages": []}, "expect": {"status": 400, "types": {"error.message": "string", "error.code": "string"}, "paths": {"error.type": "invalid_request_error"}}}
+  ]
+}

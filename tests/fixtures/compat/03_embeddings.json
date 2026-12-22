@@ -1,0 +1,11 @@
+{
+  "name": "embeddings",
+  "upstream_tests": ["tests/local_testing/test_embedding.py::test_openai_embedding"],
+  "steps": [
+    {
+      "method": "POST", "path": "/v1/embeddings", "auth": "master",
+      "body": {"model": "text-embedding-3-small", "input": "hello world"},
+      "expect": {"status": 200, "fields": {"object": "list"}, "types": {"data.0.embedding": "array", "usage.total_tokens": "number"}}
+    }
+  ]
+}

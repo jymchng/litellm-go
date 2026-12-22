@@ -1,0 +1,23 @@
+# Production profile: Postgres + Redis, health probes, prometheus.
+model_list:
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+      rpm: 500
+router_settings:
+  routing_strategy: least-busy
+  num_retries: 2
+  cooldown_time: 10
+  allowed_fails: 3
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  redis_url: os.environ/REDIS_URL
+litellm_settings:
+  cache: true
+  cache_params:
+    type: local
+    ttl: 60
+  request_timeout: 600
+  success_callback: ["prometheus", "logging", "spend_logs"]

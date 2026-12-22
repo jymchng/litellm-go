@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 697 160" width="697" height="160" role="img" aria-label="litellm-go">
+<title>litellm-go</title>
+<g fill="none" stroke-width="11" stroke-linecap="round">
+<path stroke="#8CA3B3" d="M66 80C96 80 92 34 124 34M66 80C96 80 92 126 124 126"/>
+<path stroke="#007FA3" d="M20 80H124"/></g>
+<circle cx="60" cy="80" r="20" fill="#007FA3"/>
+<circle cx="136" cy="34" r="12" fill="#8CA3B3"/><circle cx="136" cy="126" r="12" fill="#8CA3B3"/><circle cx="138" cy="80" r="15" fill="#007FA3"/>
+<g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(192 112)" stroke="#0F1F2E" d="M0 -76V0"/><path transform="translate(215 112)" stroke="#0F1F2E" d="M0 -48V0M0 -71V-70.9"/><path transform="translate(238 112)" stroke="#0F1F2E" d="M12 -66V-13A13 13 0 0 0 25 0H28M0 -48H28"/><path transform="translate(289 112)" stroke="#0F1F2E" d="M1 -24H48A24 24 0 1 0 41 -7"/><path transform="translate(360 112)" stroke="#0F1F2E" d="M0 -76V0"/><path transform="translate(383 112)" stroke="#0F1F2E" d="M0 -76V0"/><path transform="translate(406 112)" stroke="#0F1F2E" d="M0 -48V0M0 -28A20 20 0 0 1 40 -28V0M40 -28A20 20 0 0 1 80 -28V0"/><path transform="translate(509 112)" stroke="#007FA3" d="M0 -24H22"/><path transform="translate(554 112)" stroke="#007FA3" d="M48 -24A24 24 0 1 1 0 -24A24 24 0 1 1 48 -24ZM48 -48V4A24 24 0 0 1 7 21"/><path transform="translate(625 112)" stroke="#007FA3" d="M48 -24A24 24 0 1 1 0 -24A24 24 0 1 1 48 -24Z"/></g>
+</svg>

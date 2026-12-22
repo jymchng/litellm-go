@@ -1,0 +1,15 @@
+{
+  "name": "spend_logs_after_completion",
+  "upstream_tests": ["tests/proxy_server/test_spend_logs.py", "tests/proxy_server/test_global_spend.py"],
+  "steps": [
+    {"method": "POST", "path": "/v1/chat/completions", "auth": "master", "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "spend"}]}, "expect": {"status": 200}},
+    {
+      "method": "GET", "path": "/spend/logs", "auth": "master",
+      "expect": {"status": 200, "types": {"results": "array", "metadata.total_count": "number"}, "paths": {"metadata.total_count": 1}}
+    },
+    {
+      "method": "GET", "path": "/global/spend/keys", "auth": "master",
+      "expect": {"status": 200, "types": {"0.spend": "number"}}
+    }
+  ]
+}

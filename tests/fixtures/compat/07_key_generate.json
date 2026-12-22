@@ -1,0 +1,17 @@
+{
+  "name": "key_generate_response_contract",
+  "upstream_tests": ["tests/proxy_server/test_key_generate.py::test_generate_key", "tests/proxy_server/test_key_generate_permissions.py"],
+  "steps": [
+    {
+      "method": "POST", "path": "/key/generate", "auth": "master",
+      "body": {"key_alias": "harness-key", "max_budget": 100.0},
+      "expect": {"status": 200, "fields": {"spend": 0}, "types": {"key": "string", "expires": "null"}},
+      "capture": {"new_key": "key"}
+    },
+    {
+      "method": "POST", "path": "/v1/chat/completions", "auth": "{{new_key}}",
+      "body": {"model": "gpt-4o", "messages": [{"role": "user", "content": "with new key"}]},
+      "expect": {"status": 200, "fields": {"object": "chat.completion"}}
+    }
+  ]
+}
