@@ -13,6 +13,8 @@
 Built on Fiber v2, targeting drop-in compatibility with the [LiteLLM proxy](https://github.com/BerriAI/litellm) for the implemented contract.<br>
 An independent project, not affiliated with or endorsed by BerriAI.
 
+[![CI](https://github.com/jymchng/litellm-go/actions/workflows/ci.yml/badge.svg)](https://github.com/jymchng/litellm-go/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jymchng/litellm-go?style=flat-square)](https://github.com/jymchng/litellm-go/releases)
 [![Docker](https://github.com/jymchng/litellm-go/actions/workflows/docker.yml/badge.svg)](https://github.com/jymchng/litellm-go/actions/workflows/docker.yml)
 [![License](https://img.shields.io/github/license/jymchng/litellm-go?style=flat-square&color=007FA3)](LICENSE)
 [![Go version](https://img.shields.io/github/go-mod/go-version/jymchng/litellm-go?style=flat-square&logo=go&logoColor=white)](go.mod)
@@ -53,6 +55,9 @@ An independent project, not affiliated with or endorsed by BerriAI.
 > **Honesty statement.** Upstream LiteLLM is a very large project (audit snapshot: **989 unique proxy routes, 164 provider integration directories, 4,949 test files / 63,283 test functions**). This repository implements the **core proxy contract** (OpenAI-compatible model APIs, streaming, routing, virtual keys, teams, users, organizations, budgets, spend tracking, caching, rate limiting, guardrails, health/metrics) and documents everything else with explicit per-feature statuses in [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md). No feature is claimed as complete without a corresponding passing test.
 
 ## Install
+
+Each version tag publishes binaries for Linux, macOS and Windows (amd64 and arm64) on the
+[releases page](https://github.com/jymchng/litellm-go/releases), with SHA-256 checksums. Or install with Go:
 
 Requires Go 1.26+. This installs `litellm-go` into `$(go env GOPATH)/bin`:
 
