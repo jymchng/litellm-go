@@ -48,11 +48,11 @@ An independent project, not affiliated with or endorsed by BerriAI.
 
 [Quickstart](#quickstart) · [Configuration](#configuration) · [Endpoints](#implemented-endpoints) · [Testing](#testing) · [Architecture](docs/ARCHITECTURE.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
+</div>
+
 > **Honesty statement.** Upstream LiteLLM is a very large project (audit snapshot: **989 unique proxy routes, 164 provider integration directories, 4,949 test files / 63,283 test functions**). This repository implements the **core proxy contract** (OpenAI-compatible model APIs, streaming, routing, virtual keys, teams, users, organizations, budgets, spend tracking, caching, rate limiting, guardrails, health/metrics) and documents everything else with explicit per-feature statuses in [`docs/FEATURE_MATRIX.md`](docs/FEATURE_MATRIX.md). No feature is claimed as complete without a corresponding passing test.
 
 ## Quickstart
-
-<div align="left">
 
 ```bash
 # build & run (no DB/Redis needed — master-key mode with in-memory store)
@@ -72,24 +72,16 @@ curl -N http://localhost:4000/v1/chat/completions \
   -d '{"model":"gpt-4o","messages":[{"role":"user","content":"hello"}],"stream":true,"stream_options":{"include_usage":true}}'
 ```
 
-</div>
-
 With PostgreSQL + Redis:
-
-<div align="left">
 
 ```bash
 make docker-up      # starts postgres, redis and the proxy
 make migrate        # (migrations also auto-apply on boot)
 ```
 
-</div>
-
 ## Configuration
 
 LiteLLM-compatible YAML (`configs/config.example.yaml`), with `os.environ/VAR` expansion and env overrides:
-
-<div align="left">
 
 ```yaml
 model_list:
@@ -144,8 +136,6 @@ guardrails:
     pii_entities: ["EMAIL_ADDRESS", "PHONE_NUMBER", "SSN", "CREDIT_CARD"]
 ```
 
-</div>
-
 Environment variables: `CONFIG_FILE_PATH`, `LITELLM_MASTER_KEY`, `DATABASE_URL`, `REDIS_URL`, `PORT`, `LOG_LEVEL`, `LOG_FORMAT`, `CUSTOM_WEBHOOK_URL`, `OTEL_EXPORTER_OTLP_ENDPOINT`.
 
 ## Implemented endpoints
@@ -167,8 +157,6 @@ See [`docs/API_COMPATIBILITY.md`](docs/API_COMPATIBILITY.md) for request/respons
 
 ## Testing
 
-<div align="left">
-
 ```bash
 make test                # unit + integration + compat harness
 make test-race           # with -race
@@ -176,13 +164,9 @@ make test-compatibility  # fixture harness only (writes reports/compatibility-re
 make bench               # benchmarks (router, auth, cache, cost, SSE)
 ```
 
-</div>
-
 The compatibility harness replays `tests/fixtures/compat/*.json` — every fixture maps to its upstream LiteLLM test files and preserves the upstream assertions. Optional differential mode against a real LiteLLM proxy: `LITELLM_UPSTREAM_URL=... LITELLM_UPSTREAM_KEY=... make test-compatibility`.
 
 ## Layout
-
-<div align="left">
 
 ```
 cmd/server/            entrypoint (wiring, graceful shutdown)
@@ -201,8 +185,6 @@ tests/                 unit | integration | compat | fixtures
 configs/ docs/ reports/ scripts/ deployments/
 ```
 
-</div>
-
 ## Security notes
 
 - Virtual keys are stored **hashed** (SHA-256); plaintext keys are returned exactly once at creation.
@@ -213,5 +195,3 @@ configs/ docs/ reports/ scripts/ deployments/
 ## Attribution & license
 
 Behavior and configuration schema follow [BerriAI/litellm](https://github.com/BerriAI/litellm) (MIT licensed). This repository is an independent Go implementation — upstream source code and tests were **not copied**; the upstream test suite was used as a behavioral specification (see `docs/TESTING_STRATEGY.md`). MIT license applies to this code (see `LICENSE`).
-
-</div>
